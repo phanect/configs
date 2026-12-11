@@ -1,6 +1,6 @@
 {
   "name": "@phanect/lint-react",
-  "version": "2026.8.29",
+  "version": "2026.12.11",
   "description": "@phanect's personal ESLint config for React & Next.js projects",
   "author": "Jumpei Ogawa (https://phanective.org)",
   "license": "CC0-1.0",
