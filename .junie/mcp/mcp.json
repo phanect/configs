@@ -1,0 +1,21 @@
+{
+  "mcpServers": {
+    "MDN": {
+      "url": "https://mcp.mdn.mozilla.net"
+    },
+    "ESLint": {
+      "command": "pnpm",
+      "args": [ "exec", "eslint", "--mcp" ],
+      "env": {
+        "ENV_VAR": "value"
+      }
+    },
+    "mise": {
+      "command": "mise",
+      "args": [ "mcp" ],
+      "env": {
+        "MISE_EXPERIMENTAL": "1"
+      }
+    }
+  }
+}
