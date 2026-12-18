@@ -1,5 +1,4 @@
 import js from "@eslint/js";
-import stylistic from "@stylistic/eslint-plugin";
 import { defineConfig } from "eslint/config";
 import imports from "eslint-plugin-import";
 import jsdoc from "eslint-plugin-jsdoc";
@@ -55,7 +54,6 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       "**/*.astro",
     ] as CodeExtensions,
     extends: [
-      stylistic.configs.recommended,
       imports.flatConfigs.recommended,
       promise.configs["flat/recommended"],
     ],
@@ -64,7 +62,6 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       sourceType: "module",
     },
     plugins: {
-      "@stylistic": stylistic,
       jsdoc,
       promise,
     },
@@ -73,16 +70,6 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       //
       // Errors
       //
-      "@stylistic/comma-dangle": [ "error", {
-        arrays: "always-multiline",
-        objects: "always-multiline",
-        imports: "always-multiline",
-        exports: "always-multiline",
-        enums: "always-multiline",
-        generics: "always-multiline",
-        tuples: "always-multiline",
-        functions: "only-multiline",
-      }],
       "no-async-promise-executor": "error",
       "no-misleading-character-class": "error",
       "no-param-reassign": "error",
@@ -97,68 +84,9 @@ export const commonConfigs: Linter.Config[] = defineConfig([
         ignoreReadBeforeAssign: true,
       }],
       "prefer-spread": "error",
-
-      // Temporal equivalent rules for editorconfig plugin
       "unicode-bom": [ "error", "never" ],
-      "@stylistic/eol-last": [ "error", "always" ],
-      "@stylistic/indent": [ "error", 2, {
-        flatTernaryExpressions: true,
-        SwitchCase: 1,
-      }],
-      "@stylistic/linebreak-style": [ "error", "unix" ],
-      "@stylistic/no-trailing-spaces": "error",
 
       "import/no-deprecated": "warn",
-      "import/order": [ "warn", {
-        alphabetize: {
-          order: "asc",
-          orderImportKind: "asc",
-          caseInsensitive: true,
-        },
-        named: {
-          enabled: true,
-          import: true,
-          export: true,
-          require: true,
-          cjsExports: true,
-          types: "types-last",
-        },
-        warnOnUnassignedImports: true,
-        groups: [
-          "builtin",
-          "external",
-          "internal", // use for framework-specific paths such as Next.js's "@/components/..."
-          [ "parent", "sibling", "index" ],
-          "object",
-          "unknown",
-          "type",
-        ],
-        sortTypesGroup: true,
-        pathGroups: [
-          {
-            pattern: "~/**",
-            group: "internal",
-            position: "before",
-          },
-          {
-            pattern: "~~/**",
-            group: "internal",
-            position: "before",
-          },
-          {
-            pattern: "@/**",
-            group: "internal",
-            position: "before",
-          },
-          {
-            pattern: "@@/**",
-            group: "internal",
-            position: "before",
-          },
-        ],
-        pathGroupsExcludedImportTypes: [ "type" ],
-      }],
-
       "promise/prefer-await-to-callbacks": "error",
       "promise/prefer-await-to-then": "error",
 
@@ -166,7 +94,6 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // Warnings: JSDoc
       // JSDoc rules should not be reported as errors but warnings
       //
-      "jsdoc/check-indentation": "warn",
       "jsdoc/check-syntax": "warn",
       "jsdoc/require-hyphen-before-param-description": "warn",
 
@@ -175,55 +102,9 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // These are just a preference in coding style.
       // Following rules doesn't reduce quality or readability
       //
-      "@stylistic/array-bracket-spacing": [ "warn", "always", { arraysInArrays: false, objectsInArrays: false }],
-      "@stylistic/arrow-parens": [ "warn", "always" ],
-      "@stylistic/brace-style": [ "warn", "1tbs" ],
       curly: "warn",
-      // As of @stylistic v6, `array-bracket-spacing` & `object-curly-spacing` are deprecated
-      // in favor of `list-style`, but `list-style` cannot express our style
-      // (e.g. `[ "error", { ... }]` and wrapped lists with multiple items per line).
-      // Keep the deprecated rules and disable `list-style` until the gap is filled.
-      // https://github.com/eslint-stylistic/eslint-stylistic/issues/1342
-      "@stylistic/list-style": "off",
-      "@stylistic/member-delimiter-style": [ "warn", {
-        multiline: {
-          delimiter: "semi",
-          requireLast: true,
-        },
-        singleline: {
-          delimiter: "semi",
-          requireLast: true,
-        },
-      }],
-      "@stylistic/multiline-ternary": "off",
-      "@stylistic/no-multi-spaces": [ "warn", { ignoreEOLComments: true, exceptions: { Property: true }}],
-      "@stylistic/object-curly-spacing": [ "warn", "always", { arraysInObjects: false, objectsInObjects: false }],
       "one-var": [ "warn", "never" ],
-      "@stylistic/one-var-declaration-per-line": [ "warn", "initializations" ],
-      "@stylistic/padded-blocks": [ "warn", "never" ],
       "prefer-arrow-callback": "warn",
-      "@stylistic/quote-props": [ "warn", "as-needed" ],
-      "@stylistic/quotes": [ "warn", "double" ],
-      "@stylistic/semi": [ "error", "always" ],
-      "@stylistic/space-before-blocks": [ "warn", "always" ],
-      "@stylistic/space-before-function-paren": [ "warn", {
-        anonymous: "never",
-        named: "never",
-        asyncArrow: "always",
-      }],
-      "@stylistic/space-in-parens": [ "warn", "never" ],
-      "@stylistic/spaced-comment": [ "warn", "always", {
-        markers: [
-          "/", // docblock-style comments (Comments starting with triple slashes`///`)
-          "MISE", // parameters in mise tasks
-        ],
-      }],
-      "@stylistic/switch-colon-spacing": [ "warn", { before: false, after: true }],
-      "@stylistic/template-curly-spacing": [ "warn", "always" ],
-
-      // If `always`, whitespace is required between `{}` and array's `[]`
-      // e.g. `<Cmp attr={ [ el1, el2 ] }>`
-      "@stylistic/jsx-curly-spacing": [ "warn", { when: "never" }],
 
       // Require file extensions in `import`s
       "import/extensions": [ "warn", "always", {
@@ -241,14 +122,18 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // Only enable in JavaScript. In TypeScript, tsc checks it
       "import/no-unresolved": "off",
 
+      // Replaced rules by oxfmt
+      "jsdoc/check-alignment": "off",
+      "jsdoc/multiline-blocks": "off",
+      "jsdoc/no-multi-asterisks": "off",
+      "jsdoc/tag-lines": "off",
+
       // Avoid too much efforts for typing in JavaScript
       "jsdoc/reject-function-type": "off",
       "jsdoc/require-jsdoc": "off",
       "jsdoc/require-description-complete-sentence": "off",
 
       "arrow-body-style": "off",
-      "@stylistic/indent-binary-ops": "off", // Conflicts with `@stylistic/indent`
-      "@stylistic/jsx-one-expression-per-line": "off",
     },
     settings: {
       "import/ignore": [

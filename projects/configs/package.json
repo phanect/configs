@@ -26,17 +26,28 @@
     "./ts/importable": {
       "types": "./dist/tsconfigs.d.mts",
       "default": "./dist/tsconfigs.mjs"
+    },
+    "./oxfmt": {
+      "types": "./dist/oxfmt.d.mts",
+      "default": "./dist/oxfmt.mjs"
     }
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
     "jiti": "^2.5.1",
+    "oxfmt": "0.83.0",
     "tsdown": "0.23.10",
     "typescript": "^6.0.2"
   },
   "peerDependencies": {
     "@types/node": "22.x || 24.x || >=26.x",
+    "oxfmt": "*",
     "typescript": "^6.0.2"
+  },
+  "peerDependenciesMeta": {
+    "oxfmt": {
+      "optional": true
+    }
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"

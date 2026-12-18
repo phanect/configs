@@ -45,6 +45,21 @@ tsconfig.json
 - `@phanect/configs/ts/nodejs`: For Node.js projects
 - `@phanect/configs/ts/addons/npm`: Supplemental tsconfig for npm package (Generates .d.ts files)
 
+## oxfmt
+
+### Usage
+
+```shell
+pnpm add -D oxfmt
+```
+
+oxfmt.config.ts
+
+```ts
+import oxfmtConfig from "@phanect/configs/oxfmt";
+export default oxfmtConfig;
+```
+
 ## License
 
 [CC0 1.0](./LICENSE.txt) (≒ Public Domain)

@@ -59,9 +59,6 @@ export const astro: Linter.Config[] = defineConfig([
       //
       "astro/prefer-class-list-directive": "warn",
       "astro/prefer-split-class-list": "warn",
-
-      "@stylistic/semi": "off",
-      "astro/semi": [ "error", "always" ],
     },
   },
   {

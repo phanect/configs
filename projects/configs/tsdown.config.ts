@@ -2,6 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: {
+    oxfmt: "src/oxfmt.ts",
     tsconfigs: "tmp/tsconfigs.ts",
   },
   format: "esm",
