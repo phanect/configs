@@ -1,6 +1,5 @@
 import jsonc from "eslint-plugin-jsonc";
 import { defineConfig } from "eslint/config";
-import type { JsonExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
 
 export const jsonConfigs: Linter.Config[] = defineConfig([
