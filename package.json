@@ -12,8 +12,9 @@
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
-    "lint": "pnpm build && tsc --noEmit && eslint && pnpm -r lint",
+    "lint": "pnpm build && tsc --noEmit && eslint && oxfmt --check && pnpm -r lint",
     "fix": "pnpm build && eslint --fix && pnpm -r --if-present fix",
+    "format": "pnpm build && oxfmt",
     "test": "pnpm -r test",
     "release": "pnpm release:readme && pnpm build && pnpm --recursive publish --provenance --access=public",
     "release:readme": "jiti scripts/release-readme.ts",
@@ -33,6 +34,7 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "jiti": "^2.7.0",
+    "oxfmt": "0.83.0",
     "tsdown": "0.23.10",
     "type-fest": "^6.0.3",
     "typescript": "^6.0.3",
