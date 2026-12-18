@@ -26,10 +26,6 @@
     "./ts/importable": {
       "types": "./dist/tsconfigs.d.mts",
       "default": "./dist/tsconfigs.mjs"
-    },
-    "./tsdown": {
-      "types": "./dist/tsdown.d.mts",
-      "default": "./dist/tsdown.mjs"
     }
   },
   "devDependencies": {
@@ -40,13 +36,7 @@
   },
   "peerDependencies": {
     "@types/node": "22.x || 24.x || >=26.x",
-    "tsdown": "0.23.8",
     "typescript": "^6.0.2"
-  },
-  "peerDependenciesMeta": {
-    "tsdown": {
-      "optional": true
-    }
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
