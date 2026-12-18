@@ -4,12 +4,9 @@ type Props = {
   icon?: string;
 };
 
-const {
-  text = Astro.slots.render("default"),
-  icon,
-} = Astro.props;
+const { text = Astro.slots.render("default"), icon } = Astro.props;
 ---
 
 <button type="button">
-  { icon && <img src={icon} alt="" /> } { text }
+  {icon && <img src={icon} alt="" />} {text}
 </button>

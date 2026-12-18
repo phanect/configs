@@ -4,13 +4,7 @@ import type { Linter } from "eslint";
 
 export const vitestConfigs: Linter.Config[] = defineConfig([
   {
-    files: [
-      "**/*.test.js",
-      "**/*.test.jsx",
-      "**/*.test.mjs",
-      "**/*.test.ts",
-      "**/*.test.tsx",
-    ],
+    files: ["**/*.test.js", "**/*.test.jsx", "**/*.test.mjs", "**/*.test.ts", "**/*.test.tsx"],
     plugins: {
       vitest,
     },
@@ -22,14 +16,17 @@ export const vitestConfigs: Linter.Config[] = defineConfig([
       //
       "vitest/no-disabled-tests": "error",
       "vitest/no-focused-tests": "error",
-      "vitest/expect-expect": [ "error", {
-        assertFunctionNames: [ "expect", "ok" ],
-      }],
+      "vitest/expect-expect": [
+        "error",
+        {
+          assertFunctionNames: ["expect", "ok"],
+        },
+      ],
 
       //
       // Warnings - styles
       //
-      "vitest/prefer-lowercase-title": [ "warn", { ignore: [ "describe", "test" ]}],
+      "vitest/prefer-lowercase-title": ["warn", { ignore: ["describe", "test"] }],
       "vitest/prefer-to-have-length": "warn",
 
       //
@@ -40,10 +37,7 @@ export const vitestConfigs: Linter.Config[] = defineConfig([
     },
   },
   {
-    files: [
-      "**/*.test.ts",
-      "**/*.test.tsx",
-    ],
+    files: ["**/*.test.ts", "**/*.test.tsx"],
     settings: {
       vitest: {
         typecheck: true,

@@ -16,14 +16,12 @@ switch (foo) {
 new URL("https://example.com");
 
 // comma-dangle for functions
-console.log(
-  "Very very very very very very very long argument which requires line break"
-);
+console.log("Very very very very very very very long argument which requires line break");
 
 /* eslint-disable promise/prefer-await-to-callbacks --
  *   aliasing `this` is allowed (consistent-this is disabled)
  */
-/** @type { (callback: Function) => void } */
+/** @type {(callback: Function) => void} */
 function funcRequiresCallback(callback) {
   callback();
 }

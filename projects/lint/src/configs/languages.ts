@@ -1,8 +1,8 @@
 import js from "@eslint/js";
-import { defineConfig } from "eslint/config";
 import imports from "eslint-plugin-import";
 import jsdoc from "eslint-plugin-jsdoc";
 import promise from "eslint-plugin-promise";
+import { defineConfig } from "eslint/config";
 import ts from "typescript-eslint";
 import { toTSRules, type CodeExtensions, type JsExtensions, type TsExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
@@ -10,24 +10,30 @@ import type { Linter } from "eslint";
 /** Rules to be prefixed with "@typescript-eslint/" when they are applied to TS */
 const prefixRequiredRules: Linter.RulesRecord = {
   // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
-  "dot-notation": [ "error", {}],
-  "no-empty-function": [ "error", { allow: []}],
+  "dot-notation": ["error", {}],
+  "no-empty-function": ["error", { allow: [] }],
 
-  "no-unused-expressions": [ "error", {
-    allowShortCircuit: true,
-    allowTernary: true,
-    allowTaggedTemplates: true,
-  }],
+  "no-unused-expressions": [
+    "error",
+    {
+      allowShortCircuit: true,
+      allowTernary: true,
+      allowTaggedTemplates: true,
+    },
+  ],
 
   // Use ESLint's `no-unused-vars` rather than
   // tsc's `noUnusedLocals` & `noUnusedParameters` to
   // flexibly ignore the files. With `noUnusedLocals`,
   // `tsc` checks all the files imported, even if it is
   // gitignore'd.
-  "no-unused-vars": [ "error", {
-    ignoreRestSiblings: true,
-    varsIgnorePattern: "^_+$",
-  }],
+  "no-unused-vars": [
+    "error",
+    {
+      ignoreRestSiblings: true,
+      varsIgnorePattern: "^_+$",
+    },
+  ],
 
   // Unnecessary stylistic issue
   "no-use-before-define": "off",
@@ -37,8 +43,8 @@ const prefixRequiredRules: Linter.RulesRecord = {
 };
 
 /**
- * Config to be applied to both JS and TS.
- * This config have to be declared after the recommended rulesets to avoid to be overwritten.
+ * Config to be applied to both JS and TS. This config have to be declared after the recommended
+ * rulesets to avoid to be overwritten.
  */
 export const commonConfigs: Linter.Config[] = defineConfig([
   {
@@ -53,10 +59,7 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       "**/*.svelte",
       "**/*.astro",
     ] as CodeExtensions,
-    extends: [
-      imports.flatConfigs.recommended,
-      promise.configs["flat/recommended"],
-    ],
+    extends: [imports.flatConfigs.recommended, promise.configs["flat/recommended"]],
     languageOptions: {
       ecmaVersion: "latest",
       sourceType: "module",
@@ -79,12 +82,15 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       "no-unused-labels": "error",
       "no-whitespace-before-property": "error",
       "no-var": "error",
-      "prefer-const": [ "error", {
-        destructuring: "all",
-        ignoreReadBeforeAssign: true,
-      }],
+      "prefer-const": [
+        "error",
+        {
+          destructuring: "all",
+          ignoreReadBeforeAssign: true,
+        },
+      ],
       "prefer-spread": "error",
-      "unicode-bom": [ "error", "never" ],
+      "unicode-bom": ["error", "never"],
 
       "import/no-deprecated": "warn",
       "promise/prefer-await-to-callbacks": "error",
@@ -103,14 +109,18 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // Following rules doesn't reduce quality or readability
       //
       curly: "warn",
-      "one-var": [ "warn", "never" ],
+      "one-var": ["warn", "never"],
       "prefer-arrow-callback": "warn",
 
       // Require file extensions in `import`s
-      "import/extensions": [ "warn", "always", {
-        checkTypeImports: true,
-        ignorePackages: true,
-      }],
+      "import/extensions": [
+        "warn",
+        "always",
+        {
+          checkTypeImports: true,
+          ignorePackages: true,
+        },
+      ],
 
       //
       // Off
@@ -146,22 +156,19 @@ export const commonConfigs: Linter.Config[] = defineConfig([
 
 export const jsConfigs: Linter.Config[] = defineConfig([
   {
-    files: [ "**/*.js", "**/*.mjs", "**/*.jsx" ] as JsExtensions,
-    extends: [
-      js.configs.recommended,
-      jsdoc.configs?.["flat/recommended"],
-    ],
+    files: ["**/*.js", "**/*.mjs", "**/*.jsx"] as JsExtensions,
+    extends: [js.configs.recommended, jsdoc.configs?.["flat/recommended"]],
     rules: {
       ...prefixRequiredRules,
 
       // This rule also disallows "use strict"; in module-based code including TypeScript.
       // You can still add "use strict"; in each source TypeScript code,
       // so I enable this rule only for JavaScript
-      strict: [ "error", "safe" ],
+      strict: ["error", "safe"],
 
       "no-duplicate-imports": "error",
 
-      "import/no-unresolved": [ "error", { ignore: [ "vitest/config" ]}],
+      "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
     },
   },
 ]);
@@ -196,12 +203,15 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       //
       "import/no-duplicates": "error",
       "@typescript-eslint/await-thenable": "error",
-      "@typescript-eslint/ban-ts-comment": [ "error", {
-        "ts-check": false,
-        "ts-ignore": true,
-        "ts-expect-error": "allow-with-description",
-        "ts-nocheck": "allow-with-description",
-      }],
+      "@typescript-eslint/ban-ts-comment": [
+        "error",
+        {
+          "ts-check": false,
+          "ts-ignore": true,
+          "ts-expect-error": "allow-with-description",
+          "ts-nocheck": "allow-with-description",
+        },
+      ],
 
       //
       // Warnings
@@ -214,12 +224,15 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       //
       // Warnings - style
       //
-      "@typescript-eslint/consistent-type-definitions": [ "warn", "type" ],
-      "@typescript-eslint/consistent-type-imports": [ "error", {
-        prefer: "type-imports",
-        fixStyle: "separate-type-imports",
-        disallowTypeAnnotations: true,
-      }],
+      "@typescript-eslint/consistent-type-definitions": ["warn", "type"],
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        {
+          prefer: "type-imports",
+          fixStyle: "separate-type-imports",
+          disallowTypeAnnotations: true,
+        },
+      ],
 
       //
       // Off
@@ -244,11 +257,19 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       "import/resolver": {
         typescript: {
           extensions: [
-            ".js", ".mjs", ".cjs",
-            ".ts", ".mts", ".cts",
-            ".d.ts", ".json",
-            ".jsx", ".tsx",
-            ".vue", ".svelte", ".astro",
+            ".js",
+            ".mjs",
+            ".cjs",
+            ".ts",
+            ".mts",
+            ".cts",
+            ".d.ts",
+            ".json",
+            ".jsx",
+            ".tsx",
+            ".vue",
+            ".svelte",
+            ".astro",
           ],
           alwaysTryTypes: true,
         },

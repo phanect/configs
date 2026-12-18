@@ -10,15 +10,9 @@ const packageJsonPaths = [
   // Project root
   join(import.meta.dirname, "../package.json"),
   // projects/*/package.json
-  ...(
-    (await getProjectDirPaths())
-      .map((projectDirPath) => join(projectDirPath, "package.json"))
-  ),
+  ...(await getProjectDirPaths()).map((projectDirPath) => join(projectDirPath, "package.json")),
   // examples/*/package.json
-  ...(
-    (await getExampleDirPaths())
-      .map((exampleDirPath) => join(exampleDirPath, "package.json"))
-  ),
+  ...(await getExampleDirPaths()).map((exampleDirPath) => join(exampleDirPath, "package.json")),
 ];
 const pkgJsons = await Promise.all(
   packageJsonPaths.map(async (packageJsonPath) => ({
@@ -28,7 +22,7 @@ const pkgJsons = await Promise.all(
 );
 
 const today = new Date();
-const newVersion = `${ today.getFullYear() }.${ today.getMonth() + 1 }.${ today.getDate() }`;
+const newVersion = `${today.getFullYear()}.${today.getMonth() + 1}.${today.getDate()}`;
 
 for (const pkgJson of pkgJsons) {
   if (pkgJson.content.version) {

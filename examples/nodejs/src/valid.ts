@@ -18,9 +18,7 @@ switch (foo) {
 new URL("https://example.com");
 
 // comma-dangle for functions
-console.log(
-  "Very very very very very very very long argument which requires line break"
-);
+console.log("Very very very very very very very long argument which requires line break");
 
 /* eslint-disable promise/prefer-await-to-callbacks */
 // aliasing `this` is allowed (@typescript-eslint/no-this-alias is disabled)
@@ -47,11 +45,12 @@ void asyncFunctionWithoutAwait();
 // @template tag is allowed in JSDoc
 /**
  * Sample function.
+ *
+ * @template T
  * @param arr - The argument.
  * @returns The return value.
- * @template T
  */
 function tetete<T>(arr: T[]): T[] {
   return arr;
 }
-tetete([ "a", "b", "c" ]);
+tetete(["a", "b", "c"]);

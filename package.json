@@ -1,14 +1,18 @@
 {
   "name": "@phanect/misc",
   "version": "2026.12.11",
+  "private": true,
   "description": "Monorepo for @phanect's personal configs",
-  "author": "Jumpei Ogawa (https://phanective.org)",
   "license": "CC0-1.0",
+  "author": "Jumpei Ogawa (https://phanective.org)",
   "repository": {
     "type": "git",
     "url": "git@github.com:phanect/configs.git"
   },
-  "private": true,
+  "workspaces": [
+    "projects/*",
+    "examples/*"
+  ],
   "type": "module",
   "scripts": {
     "build": "pnpm -r build",
@@ -22,10 +26,6 @@
     "clean": "git clean -dX --exclude=\"!mise.local.toml\" --force",
     "refresh": "pnpm clean && rm --force ./pnpm-lock.yaml && mise upgrade && pnpm install && gh actions-lock --relock"
   },
-  "workspaces": [
-    "projects/*",
-    "examples/*"
-  ],
   "devDependencies": {
     "@phanect/configs": "workspace:*",
     "@phanect/lint": "workspace:*",

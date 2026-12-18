@@ -2,23 +2,19 @@
   "name": "@phanect/configs",
   "version": "2026.12.11",
   "description": "Collection of @phanect's personal build configs",
-  "author": "Jumpei Ogawa (https://phanective.org)",
-  "license": "CC0-1.0",
   "homepage": "https://github.com/phanect/configs",
+  "license": "CC0-1.0",
+  "author": "Jumpei Ogawa (https://phanective.org)",
   "repository": {
     "type": "git",
     "url": "git@github.com:phanect/configs.git"
-  },
-  "type": "module",
-  "scripts": {
-    "build": "jiti scripts/build-prep.ts && tsdown",
-    "lint": "tsc --noEmit"
   },
   "files": [
     "./configs",
     "./dist",
     "./README.md"
   ],
+  "type": "module",
   "exports": {
     "./ts": "./configs/ts/tsconfig.default.json",
     "./ts/nodejs": "./configs/ts/tsconfig.nodejs.json",
@@ -31,6 +27,14 @@
       "types": "./dist/oxfmt.d.mts",
       "default": "./dist/oxfmt.mjs"
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "jiti scripts/build-prep.ts && tsdown",
+    "lint": "tsc --noEmit"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -51,9 +55,5 @@
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   }
 }

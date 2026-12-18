@@ -2,23 +2,18 @@
   "name": "@phanect/lint",
   "version": "2026.12.11",
   "description": "Personal ESLint configuration for Jumpei Ogawa (@phanect)",
-  "author": "Jumpei Ogawa (https://phanective.org)",
-  "license": "CC0-1.0",
   "homepage": "https://github.com/phanect/configs",
+  "license": "CC0-1.0",
+  "author": "Jumpei Ogawa (https://phanective.org)",
   "repository": {
     "type": "git",
     "url": "git@github.com:phanect/configs.git"
-  },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown",
-    "lint": "tsc --noEmit",
-    "test": "vitest run"
   },
   "files": [
     "./dist",
     "./README.md"
   ],
+  "type": "module",
   "main": "./dist/eslint.mjs",
   "module": "./dist/eslint.mjs",
   "types": "./dist/eslint.d.mts",
@@ -29,6 +24,15 @@
         "default": "./dist/eslint.mjs"
       }
     }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
   },
   "dependencies": {
     "@eslint/css": "^2.0.0",
@@ -69,9 +73,5 @@
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   }
 }

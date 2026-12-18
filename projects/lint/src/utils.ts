@@ -5,8 +5,8 @@ import type { Linter } from "eslint";
 export const toTSRules = (jsRules: Linter.RulesRecord): Linter.RulesRecord => {
   const tsRules: Linter.RulesRecord = {};
 
-  for (const [ ruleid, options ] of Object.entries(jsRules)) {
-    tsRules[`@typescript-eslint/${ ruleid }`] = options;
+  for (const [ruleid, options] of Object.entries(jsRules)) {
+    tsRules[`@typescript-eslint/${ruleid}`] = options;
   }
 
   return tsRules;
@@ -33,11 +33,7 @@ export type CodeExtensions = [
 ];
 
 /** File extensions to apply JavaScript rules */
-export type JsExtensions = [
-  "**/*.js",
-  "**/*.mjs",
-  "**/*.jsx",
-];
+export type JsExtensions = ["**/*.js", "**/*.mjs", "**/*.jsx"];
 
 /** File extensions to apply TypeScript rules */
 export type TsExtensions = [
@@ -51,8 +47,4 @@ export type TsExtensions = [
 ];
 
 /** File extensions to apply JSON-related rules */
-export type JsonExtensions = [
-  "**/*.json",
-  "**/*.jsonc",
-  "**/*.json5",
-];
+export type JsonExtensions = ["**/*.json", "**/*.jsonc", "**/*.json5"];

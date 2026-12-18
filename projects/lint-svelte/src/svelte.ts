@@ -1,32 +1,31 @@
 import * as tsParser from "@typescript-eslint/parser";
-import { defineConfig, globalIgnores } from "eslint/config";
 import sveltePlugin from "eslint-plugin-svelte";
+import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import type { CodeExtensions } from "@phanect/lint";
 import type { Linter } from "eslint";
 
 export const svelte: Linter.Config[] = defineConfig([
-  globalIgnores([
-    "**/.svelte-kit/**",
-  ]),
+  globalIgnores(["**/.svelte-kit/**"]),
   {
-    files: [ "**/*.svelte" ],
-    extends: [
-      sveltePlugin.configs["flat/recommended"],
-    ],
+    files: ["**/*.svelte"],
+    extends: [sveltePlugin.configs["flat/recommended"]],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
         parser: tsParser,
-        extraFileExtensions: [ ".svelte" ],
+        extraFileExtensions: [".svelte"],
       },
     },
     rules: {
-      "svelte/indent": [ "error", {
-        indent: 2,
-        alignAttributesVertically: false,
-      }],
-      "svelte/no-target-blank": [ "error", { allowReferrer: true }],
+      "svelte/indent": [
+        "error",
+        {
+          indent: 2,
+          alignAttributesVertically: false,
+        },
+      ],
+      "svelte/no-target-blank": ["error", { allowReferrer: true }],
 
       // Maybe it does not work properly on Svelte
       "@typescript-eslint/no-unsafe-member-access": "off",
@@ -60,7 +59,7 @@ export const svelte: Linter.Config[] = defineConfig([
     },
   } satisfies Linter.Config,
   {
-    files: [ "**/app.d.ts" ],
+    files: ["**/app.d.ts"],
     rules: {
       // You have to use `interface` in app.d.ts
       "@typescript-eslint/consistent-type-definitions": "off",
@@ -69,9 +68,7 @@ export const svelte: Linter.Config[] = defineConfig([
   {
     settings: {
       svelte: {
-        ignoreWarnings: [
-          "@typescript-eslint/no-unsafe-member-access",
-        ],
+        ignoreWarnings: ["@typescript-eslint/no-unsafe-member-access"],
         kit: {
           files: {
             routes: "src/routes",

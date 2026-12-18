@@ -5,11 +5,8 @@
     // for eslint-plugin-jsx-a11y and eslint-plugin-react
     "esModuleInterop": true,
 
-    "types": [
-      "node",
-      "eslint-plugin-jsx-a11y"
-    ]
+    "types": ["node", "eslint-plugin-jsx-a11y"]
   },
-  "include": [ "**/*.js", "**/*.mjs", "**/*.ts" ],
-  "exclude": [ "dist" ],
+  "include": ["**/*.js", "**/*.mjs", "**/*.ts"],
+  "exclude": ["dist"]
 }

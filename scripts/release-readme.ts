@@ -12,8 +12,7 @@ const generatedReadMePaths = (await getProjectDirNames())
   .map((moduleDirName) => join(monorepoRootPath, moduleDirName, "README.md"));
 
 await Promise.all(
-  generatedReadMePaths.map(async (generatedReadMePath) => copyFile(
-    srcReadMePath,
-    generatedReadMePath,
-  ))
+  generatedReadMePaths.map(async (generatedReadMePath) =>
+    copyFile(srcReadMePath, generatedReadMePath),
+  ),
 );

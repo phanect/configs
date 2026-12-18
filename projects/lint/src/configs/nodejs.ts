@@ -1,8 +1,8 @@
-import { defineConfig } from "eslint/config";
 import n from "eslint-plugin-n";
+import { defineConfig } from "eslint/config";
 import globals from "globals";
-import type { Linter } from "eslint";
 import type { CodeExtensions } from "../utils.ts";
+import type { Linter } from "eslint";
 
 const latestNodejsLtsVersion = 24;
 
@@ -28,9 +28,7 @@ const devConfigPatterns: string[] = [
 
 const nodejsBaseConfigs: Linter.Config[] = defineConfig([
   {
-    extends: [
-      n.configs["flat/recommended-module"],
-    ],
+    extends: [n.configs["flat/recommended-module"]],
 
     languageOptions: {
       globals: globals.node,
@@ -45,9 +43,12 @@ const nodejsBaseConfigs: Linter.Config[] = defineConfig([
       // https://nodejs.org/docs/latest-v22.x/api/process.html#process_process_exit_code
       "n/no-process-exit": "error",
 
-      "n/no-unsupported-features/node-builtins": [ "error", {
-        allowExperimental: true,
-      }],
+      "n/no-unsupported-features/node-builtins": [
+        "error",
+        {
+          allowExperimental: true,
+        },
+      ],
 
       // Use global one for standard JavaScript APIs.
       "n/prefer-global/console": "error",
@@ -66,10 +67,10 @@ const nodejsBaseConfigs: Linter.Config[] = defineConfig([
       // import { env } from "node:process";
       // console.log(env.NEXT_PUBLIC_ENV_VAR); // ERROR
       // ```
-      "n/prefer-global/process": [ "error", "always" ],
+      "n/prefer-global/process": ["error", "always"],
 
       // Import or require Node.js-specific APIs.
-      "n/prefer-global/buffer": [ "error", "never" ],
+      "n/prefer-global/buffer": ["error", "never"],
 
       "n/prefer-node-protocol": "error", // Prefer `import { ... } from "node:fs"` to `"fs"`
       "n/prefer-promises/dns": "error",
@@ -110,54 +111,55 @@ export const nodejsConfigs = defineConfig([
     ] as CodeExtensions,
     ignores: devConfigPatterns,
 
-    extends: [
-      nodejsBaseConfigs,
-    ],
+    extends: [nodejsBaseConfigs],
   },
 ]);
 
 export const devConfigs: Linter.Config[] = defineConfig([
   {
     files: devConfigPatterns,
-    extends: [
-      nodejsBaseConfigs,
-    ],
+    extends: [nodejsBaseConfigs],
     plugins: {
       n,
     },
     rules: {
       // Mise file tasks needs shebangs
       "n/hashbang": "off",
-      "n/no-unsupported-features/node-builtins": [ "error", {
-        version: `>=${ latestNodejsLtsVersion }`,
-        allowExperimental: true,
-      }],
+      "n/no-unsupported-features/node-builtins": [
+        "error",
+        {
+          version: `>=${latestNodejsLtsVersion}`,
+          allowExperimental: true,
+        },
+      ],
       "n/no-extraneous-import": "off",
     },
   },
 ]);
 
-export const unbundledConfigs: Linter.Config[] = defineConfig([{
-  files: [
-    "**/*.js",
-    "**/*.mjs",
-    "**/*.jsx",
-    "**/*.ts",
-    "**/*.mts",
-    "**/*.tsx",
-    "**/*.vue",
-    "**/*.svelte",
-    "**/*.astro",
-  ] as CodeExtensions,
-  ignores: devConfigPatterns,
+export const unbundledConfigs: Linter.Config[] = defineConfig([
+  {
+    files: [
+      "**/*.js",
+      "**/*.mjs",
+      "**/*.jsx",
+      "**/*.ts",
+      "**/*.mts",
+      "**/*.tsx",
+      "**/*.vue",
+      "**/*.svelte",
+      "**/*.astro",
+    ] as CodeExtensions,
+    ignores: devConfigPatterns,
 
-  plugins: {
-    n,
-  },
+    plugins: {
+      n,
+    },
 
-  rules: {
-    "n/no-extraneous-import": "error",
-    "n/no-unpublished-import": "error",
-    "n/no-unpublished-require": "error",
+    rules: {
+      "n/no-extraneous-import": "error",
+      "n/no-unpublished-import": "error",
+      "n/no-unpublished-require": "error",
+    },
   },
-}]);
+]);

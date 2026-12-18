@@ -10,10 +10,7 @@ const configs = defineConfig([
   ]),
 
   {
-    extends: [
-      core,
-      nodejs,
-    ],
+    extends: [core, nodejs],
     languageOptions: {
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,
@@ -21,7 +18,7 @@ const configs = defineConfig([
     },
   },
   {
-    files: [ "**/tsconfig.*.json" ],
+    files: ["**/tsconfig.*.json"],
 
     rules: {
       "jsonc/no-comments": "off",
