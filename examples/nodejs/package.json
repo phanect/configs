@@ -9,10 +9,10 @@
   "devDependencies": {
     "@phanect/configs": "workspace:*",
     "@phanect/lint": "workspace:*",
-    "@types/node": "^24.2.1",
+    "@types/node": "^26.6.12",
     "eslint": "^10.0.2",
     "jiti": "^2.5.1",
-    "vitest": "^4.0.4"
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
