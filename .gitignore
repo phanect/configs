@@ -35,6 +35,9 @@ tmp/
 .env.*
 !.env.example
 
+# Editors
+.idea/
+
 #
 # JavaScript
 #
