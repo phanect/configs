@@ -45,6 +45,3 @@ export type TsExtensions = [
   "**/*.svelte",
   "**/*.astro",
 ];
-
-/** File extensions to apply JSON-related rules */
-export type JsonExtensions = ["**/*.json", "**/*.jsonc", "**/*.json5"];
