@@ -29,8 +29,8 @@ jobs:
       # Override Node.js version over mise.toml
       NODE_VERSION: ${{ matrix.node-version }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0.6.4.0.1
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.1
         with:
           install: true
           cache: true
@@ -41,8 +41,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0.6.4.0.1
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.1
         with:
           install: true
           cache: true
@@ -67,8 +67,8 @@ jobs:
       id-token: write # required for npm's Trusted Publishing
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0.6.4.0.1
+      - uses: actions/checkout@v7.0.1
+      - uses: jdx/mise-action@v5.6.1
         with:
           install: true
           cache: true

@@ -19,7 +19,7 @@
     "release:readme": "jiti scripts/release-readme.ts",
     "versions": "jiti scripts/versions.ts",
     "clean": "git clean -dX --exclude=\"!mise.local.toml\" --force",
-    "refresh": "pnpm clean && rm --force ./pnpm-lock.yaml && mise upgrade && pnpm install"
+    "refresh": "pnpm clean && rm --force ./pnpm-lock.yaml && mise upgrade && pnpm install && gh actions-lock --relock"
   },
   "workspaces": [
     "projects/*",
