@@ -1,6 +1,6 @@
 {
   "name": "@phanect/misc",
-  "version": "2026.12.11",
+  "version": "2026.12.19",
   "private": true,
   "description": "Monorepo for @phanect's personal configs",
   "license": "CC0-1.0",
