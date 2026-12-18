@@ -2,25 +2,29 @@
   "name": "@phanect/lint-svelte",
   "version": "2026.12.11",
   "description": "@phanect's personal ESLint config for Svelte & SvelteKit projects",
-  "author": "Jumpei Ogawa (https://phanective.org)",
-  "license": "CC0-1.0",
   "homepage": "https://github.com/phanect/configs",
+  "license": "CC0-1.0",
+  "author": "Jumpei Ogawa (https://phanective.org)",
   "repository": {
     "type": "git",
     "url": "git@github.com:phanect/configs.git"
-  },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown",
-    "lint": "tsc --noEmit"
   },
   "files": [
     "./dist",
     "./README.md"
   ],
+  "type": "module",
   "main": "./dist/svelte.mjs",
   "module": "./dist/svelte.mjs",
   "types": "./dist/svelte.d.mts",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "tsc --noEmit"
+  },
   "dependencies": {
     "@typescript-eslint/parser": "^8.24.1",
     "eslint-plugin-svelte": "^3.0.2",
@@ -44,9 +48,5 @@
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   }
 }

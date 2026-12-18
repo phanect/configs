@@ -4,8 +4,8 @@ import type { Linter } from "eslint";
 
 export const cssConfigs: Linter.Config[] = defineConfig([
   {
-    files: [ "**/*.css" ],
-    extends: [ "css/recommended" ],
+    files: ["**/*.css"],
+    extends: ["css/recommended"],
     language: "css/css",
     plugins: {
       css,

@@ -2,25 +2,29 @@
   "name": "@phanect/lint-react",
   "version": "2026.12.11",
   "description": "@phanect's personal ESLint config for React & Next.js projects",
-  "author": "Jumpei Ogawa (https://phanective.org)",
-  "license": "CC0-1.0",
   "homepage": "https://github.com/phanect/configs",
+  "license": "CC0-1.0",
+  "author": "Jumpei Ogawa (https://phanective.org)",
   "repository": {
     "type": "git",
     "url": "git@github.com:phanect/configs.git"
-  },
-  "type": "module",
-  "scripts": {
-    "build": "tsdown",
-    "lint": "tsc --noEmit"
   },
   "files": [
     "./dist",
     "./README.md"
   ],
+  "type": "module",
   "main": "./dist/react.mjs",
   "module": "./dist/react.mjs",
   "types": "./dist/react.d.mts",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "tsc --noEmit"
+  },
   "dependencies": {
     "@next/eslint-plugin-next": "^16.0.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
@@ -45,9 +49,5 @@
   },
   "engines": {
     "node": "22.x || 24.x || >=26.x"
-  },
-  "publishConfig": {
-    "access": "public",
-    "provenance": true
   }
 }

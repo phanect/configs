@@ -1,31 +1,26 @@
 {
   $schema: "https://docs.renovatebot.com/renovate-schema.json",
 
-  extends: [
-    "config:recommended",
-  ],
+  extends: ["config:recommended"],
 
   timezone: "Asia/Tokyo",
 
   skipArtifactsUpdate: false,
   ignoreScripts: true,
-  labels: [ "deps" ],
-  ignoreDeps: [ "pnpm" ],
+  labels: ["deps"],
+  ignoreDeps: ["pnpm"],
   minimumReleaseAge: "3 days",
 
   vulnerabilityAlerts: {
-    labels: [ "security" ],
+    labels: ["security"],
     vulnerabilityFixStrategy: "highest",
-    schedule: [ "* 19 * * *" ], // Every day at 19:00
+    schedule: ["* 19 * * *"], // Every day at 19:00
   },
 
   packageRules: [
     {
-      matchDatasources: [ "npm" ],
-      matchPackageNames: [
-        "@better-auth/cli",
-        "better-auth",
-      ],
+      matchDatasources: ["npm"],
+      matchPackageNames: ["@better-auth/cli", "better-auth"],
       schedule: [
         "* 19 * * *", // Every day at 19:00
       ],
@@ -33,8 +28,8 @@
     },
     // suppress major update
     {
-      matchDatasources: [ "docker" ],
-      matchPackageNames: [ "postgres" ],
+      matchDatasources: ["docker"],
+      matchPackageNames: ["postgres"],
       allowedVersions: "<{{add major 1}}",
       schedule: [
         "* 19 * * MON", // At 19:00 on every Monday
@@ -44,7 +39,7 @@
     // Grouping
     {
       groupName: "npm minor updates",
-      matchDatasources: [ "npm" ],
+      matchDatasources: ["npm"],
       matchUpdateTypes: [
         "minor",
         "patch",
@@ -63,10 +58,7 @@
     },
     {
       groupName: "GitHub Actions",
-      matchDatasources: [
-        "github-tags",
-        "github-runners",
-      ],
+      matchDatasources: ["github-tags", "github-runners"],
       schedule: [
         "* 19 * * MON", // At 19:00 on every Monday
       ],
@@ -74,7 +66,7 @@
     },
     {
       groupName: "linters",
-      matchDatasources: [ "npm" ],
+      matchDatasources: ["npm"],
       matchPackageNames: [
         "@phanect/lint",
         "@phanect/lint-*",

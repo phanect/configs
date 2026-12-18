@@ -4,10 +4,7 @@ import { defineConfig } from "eslint/config";
 
 const configs = defineConfig([
   {
-    extends: [
-      core,
-      nextjs,
-    ],
+    extends: [core, nextjs],
     languageOptions: {
       parserOptions: {
         projectService: true,

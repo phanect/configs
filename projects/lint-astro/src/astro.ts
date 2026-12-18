@@ -1,18 +1,13 @@
-import { defineConfig, globalIgnores } from "eslint/config";
 import astroPlugin from "eslint-plugin-astro";
+import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import type { Linter } from "eslint";
 
 export const astro: Linter.Config[] = defineConfig([
-  globalIgnores([
-    "**/.astro/**",
-  ]),
+  globalIgnores(["**/.astro/**"]),
   {
-    files: [ "**/*.astro" ],
-    extends: [
-      astroPlugin.configs.recommended,
-      astroPlugin.configs["jsx-a11y-recommended"],
-    ],
+    files: ["**/*.astro"],
+    extends: [astroPlugin.configs.recommended, astroPlugin.configs["jsx-a11y-recommended"]],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
@@ -29,26 +24,29 @@ export const astro: Linter.Config[] = defineConfig([
       //
       // jsx-a11y
       //
-      "astro/jsx-a11y/anchor-ambiguous-text": [ "error", {
-        words: [
-          // Defaults
-          "click here",
-          "here",
-          "link",
-          "a link",
-          "learn more",
+      "astro/jsx-a11y/anchor-ambiguous-text": [
+        "error",
+        {
+          words: [
+            // Defaults
+            "click here",
+            "here",
+            "link",
+            "a link",
+            "learn more",
 
-          // Japanese
-          "ここをクリック",
-          "ここをタップ",
-          "ここ",
-          "こちらをクリック",
-          "こちらをタップ",
-          "こちら",
-          "リンク",
-          "詳細",
-        ],
-      }],
+            // Japanese
+            "ここをクリック",
+            "ここをタップ",
+            "ここ",
+            "こちらをクリック",
+            "こちらをタップ",
+            "こちら",
+            "リンク",
+            "詳細",
+          ],
+        },
+      ],
 
       // Disallow `set:html`.
       // I'm not sure if I have chance to use `set:html`, so disallow it for now.
@@ -62,7 +60,7 @@ export const astro: Linter.Config[] = defineConfig([
     },
   },
   {
-    files: [ "**/env.d.ts" ],
+    files: ["**/env.d.ts"],
     rules: {
       "@typescript-eslint/triple-slash-reference": "off",
     },

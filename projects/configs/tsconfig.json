@@ -1,4 +1,4 @@
 {
   "extends": "./configs/ts/tsconfig.nodejs.json",
-  "include": [ "**/*.ts", "**/*.js", "**/*.mjs", "./.mise/tasks/**/*.ts" ]
+  "include": ["**/*.ts", "**/*.js", "**/*.mjs", "./.mise/tasks/**/*.ts"]
 }

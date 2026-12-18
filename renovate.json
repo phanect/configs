@@ -1,7 +1,5 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
 
-  "extends": [
-    "https://configs.phanective.org/renovate.json5"
-  ]
+  "extends": ["https://configs.phanective.org/renovate.json5"]
 }

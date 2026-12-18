@@ -6,10 +6,7 @@ pnpm = "12"
 gh = "latest"
 
 [hooks]
-postinstall = [
-  "pnpm install",
-  "gh extension install --force github/gh-actions-lock",
-]
+postinstall = ["pnpm install", "gh extension install --force github/gh-actions-lock"]
 
 [settings]
 jobs = 8

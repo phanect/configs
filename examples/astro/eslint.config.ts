@@ -4,10 +4,7 @@ import { defineConfig } from "eslint/config";
 
 const configs = defineConfig([
   {
-    extends: [
-      core,
-      astro,
-    ],
+    extends: [core, astro],
     languageOptions: {
       parserOptions: {
         // Do not use `projectService` because it causes error.

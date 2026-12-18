@@ -1,7 +1,7 @@
 import { defineConfig } from "tsdown";
 
 export default defineConfig({
-  entry: [ "src/react.ts" ],
+  entry: ["src/react.ts"],
   format: "esm",
   dts: true,
   sourcemap: true,
