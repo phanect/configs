@@ -1,6 +1,6 @@
 {
   "name": "@phanect/lint",
-  "version": "2026.12.11",
+  "version": "2026.12.19",
   "description": "Personal ESLint configuration for Jumpei Ogawa (@phanect)",
   "homepage": "https://github.com/phanect/configs",
   "license": "CC0-1.0",

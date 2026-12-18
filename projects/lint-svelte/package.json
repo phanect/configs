@@ -1,6 +1,6 @@
 {
   "name": "@phanect/lint-svelte",
-  "version": "2026.12.11",
+  "version": "2026.12.19",
   "description": "@phanect's personal ESLint config for Svelte & SvelteKit projects",
   "homepage": "https://github.com/phanect/configs",
   "license": "CC0-1.0",

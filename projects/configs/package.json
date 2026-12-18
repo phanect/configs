@@ -1,7 +1,7 @@
 {
   "name": "@phanect/configs",
-  "version": "2026.12.11",
-  "description": "Collection of @phanect's personal build configs",
+  "version": "2026.12.19",
+  "description": "Collection of @phanect's personal developer configs",
   "homepage": "https://github.com/phanect/configs",
   "license": "CC0-1.0",
   "author": "Jumpei Ogawa (https://phanective.org)",
