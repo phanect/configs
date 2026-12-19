@@ -30,7 +30,7 @@ jobs:
       NODE_VERSION: ${{ matrix.node-version }}
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
+      - uses: jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
@@ -42,7 +42,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
+      - uses: jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
@@ -68,7 +68,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5.6.1
+      - uses: jdx/mise-action@v5.6.2
         with:
           install: true
           cache: true
