@@ -8,8 +8,10 @@ minimumReleaseAgeExcludePrune: true
 # Required to publish from tag on GitHub Actions
 gitChecks: false
 
-allowBuilds:
-  esbuild: true
-  sharp: true
-  unrs-resolver: true
-  workerd: true
+permissions:
+  esbuild:
+    build: true
+  tsdown:
+    skills: true
+  workerd:
+    build: true
