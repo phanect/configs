@@ -2,6 +2,9 @@ packages:
   - projects/*
   - examples/*
 
+minimumReleaseAge: 4320 # 72 hours
+minimumReleaseAgeExcludePrune: true
+
 # Required to publish from tag on GitHub Actions
 gitChecks: false
 
