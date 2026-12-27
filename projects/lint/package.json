@@ -58,6 +58,7 @@
     "eslint": "^10.0.2",
     "next": "*",
     "svelte": "*",
+    "tsrs": "*",
     "typescript": "^6.0.2"
   },
   "peerDependenciesMeta": {
