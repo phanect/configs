@@ -34,8 +34,8 @@
     "@types/node": "^26.6.12",
     "eslint": "^10.17.0",
     "jiti": "^2.7.0",
-    "oxfmt": "0.83.0",
-    "tsdown": "0.23.10",
+    "oxfmt": "0.84.0",
+    "tsdown": "0.23.12",
     "type-fest": "^6.0.3",
     "typescript": "^6.0.3",
     "wrangler": "^4.173.1"
