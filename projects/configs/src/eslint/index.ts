@@ -1,8 +1,4 @@
 import { defineConfig, globalIgnores } from "eslint/config";
-import globals from "globals";
-import { commonConfigs, jsConfigs, tsConfigs } from "./configs/languages.ts";
-import { devConfigs } from "./configs/nodejs.ts";
-import { vitestConfigs } from "./configs/vitest.ts";
 import { jsonConfigs } from "./json.ts";
 import type { CodeExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
@@ -24,20 +20,9 @@ export const core: Linter.Config[] = defineConfig([
     },
   },
   {
-    extends: [jsConfigs, tsConfigs, commonConfigs, devConfigs, vitestConfigs, jsonConfigs],
+    extends: [jsonConfigs],
   },
 ]);
-
-export const vanilla: Linter.Config[] = defineConfig([
-  {
-    files: ["**/*.js", "**/*.mjs", "**/*.ts", "**/*.mts"],
-    languageOptions: {
-      globals: globals.browser,
-    },
-  },
-]);
-
-export { nodejsConfigs as nodejs, unbundledConfigs as unbundled } from "./configs/nodejs.ts";
 
 export { cssConfigs as css } from "./css.ts";
 
