@@ -7,40 +7,6 @@ import ts from "typescript-eslint";
 import { type CodeExtensions, type JsExtensions, type TsExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
 
-const prefixRequiredRules: Linter.RulesRecord = {
-  "typescript/dot-notation": "error",
-  "no-empty-function": "error",
-
-  "no-unused-expressions": [
-    "error",
-    {
-      allowShortCircuit: true,
-      allowTernary: true,
-      allowTaggedTemplates: true,
-    },
-  ],
-
-  // Use ESLint's `no-unused-vars` rather than
-  // tsc's `noUnusedLocals` & `noUnusedParameters` to
-  // flexibly ignore the files. With `noUnusedLocals`,
-  // `tsc` checks all the files imported, even if it is
-  // gitignore'd.
-  "no-unused-vars": [
-    "error",
-    {
-      ignoreRestSiblings: true,
-      varsIgnorePattern: "^_+$",
-    },
-  ],
-
-  // Unnecessary stylistic issue
-  "no-use-before-define": "off",
-  // Sometimes API requires async function as callback, and you don't use await
-  // in the function. In such case, it is difficult to follow require-await.
-  "require-await": "off",
-  "typescript/require-await": "off",
-};
-
 /**
  * Config to be applied to both JS and TS. This config have to be declared after the recommended
  * rulesets to avoid to be overwritten.
@@ -73,12 +39,33 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // Errors
       //
       "no-async-promise-executor": "error",
+      "no-empty-function": "error",
       "no-misleading-character-class": "error",
       "no-param-reassign": "error",
       "no-return-await": "error",
       "no-script-url": "error",
       "no-template-curly-in-string": "error",
+      "no-unused-expressions": [
+        "error",
+        {
+          allowShortCircuit: true,
+          allowTernary: true,
+          allowTaggedTemplates: true,
+        },
+      ],
       "no-unused-labels": "error",
+      // Use Oxlint's `no-unused-vars` rather than
+      // tsc's `noUnusedLocals` & `noUnusedParameters` to
+      // flexibly ignore the files. With `noUnusedLocals`,
+      // `tsc` checks all the files imported, even if it is
+      // gitignore'd.
+      "no-unused-vars": [
+        "error",
+        {
+          ignoreRestSiblings: true,
+          varsIgnorePattern: "^_+$",
+        },
+      ],
       "no-whitespace-before-property": "error",
       "no-var": "error",
       "prefer-const": [
@@ -90,6 +77,9 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       ],
       "prefer-spread": "error",
       "unicode-bom": ["error", "never"],
+
+      // Also required in JavaScript
+      "typescript/dot-notation": "error",
 
       "import/no-deprecated": "warn",
       "promise/prefer-await-to-callbacks": "error",
@@ -125,6 +115,12 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       // Off
       //
       "no-console": "off",
+      // Unnecessary stylistic issue
+      "no-use-before-define": "off",
+      // Sometimes API requires async function as callback, and you don't use await
+      // in the function. In such case, it is difficult to follow require-await.
+      "require-await": "off",
+      "typescript/require-await": "off",
 
       // Only enable in TypeScript. Use no-duplicate-imports for JS.
       "import/no-duplicates": "off",
@@ -158,8 +154,6 @@ export const jsConfigs: Linter.Config[] = defineConfig([
     files: ["**/*.js", "**/*.mjs", "**/*.jsx"] as JsExtensions,
     extends: [js.configs.recommended, jsdoc.configs?.["flat/recommended"]],
     rules: {
-      ...prefixRequiredRules,
-
       "no-duplicate-imports": "error",
 
       "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
@@ -190,8 +184,6 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       },
     },
     rules: {
-      ...prefixRequiredRules,
-
       //
       // Errors
       //
