@@ -26,6 +26,38 @@ export const core = defineConfig({
     style: "warn",
     suspicious: "error",
   },
+
+  rules: {
+    // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
+    "dot-notation": ["error", {}],
+    "no-empty-function": ["error", { allow: [] }],
+
+    "no-unused-expressions": [
+      "error",
+      {
+        allowShortCircuit: true,
+        allowTernary: true,
+        allowTaggedTemplates: true,
+      },
+    ],
+
+    // Use ESLint's `no-unused-vars` rather than tsc's `noUnusedLocals` & `noUnusedParameters`
+    // to flexibly ignore the files.
+    // With `noUnusedLocals`, `tsc` checks all the files imported, even if it is gitignore'd.
+    "no-unused-vars": [
+      "error",
+      {
+        ignoreRestSiblings: true,
+        varsIgnorePattern: "^_+$",
+      },
+    ],
+
+    // Unnecessary stylistic issue
+    "no-use-before-define": "off",
+    // Sometimes API requires async function as callback, and you don't use await
+    // in the function. In such case, it is difficult to follow require-await.
+    "require-await": "off",
+  },
 });
 
 export const vanilla = defineConfig({

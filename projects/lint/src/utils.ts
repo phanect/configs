@@ -1,16 +1,5 @@
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Linter } from "eslint";
-
-export const toTSRules = (jsRules: Linter.RulesRecord): Linter.RulesRecord => {
-  const tsRules: Linter.RulesRecord = {};
-
-  for (const [ruleid, options] of Object.entries(jsRules)) {
-    tsRules[`@typescript-eslint/${ruleid}`] = options;
-  }
-
-  return tsRules;
-};
 
 // If you want to get project root on e.g. src/configs/components/languages.ts,
 // you may want to run join(dirname(fileURLToPath(import.meta.url)), "../../..").
