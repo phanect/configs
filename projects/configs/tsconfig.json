@@ -1,4 +1,5 @@
 {
   "extends": "./configs/ts/tsconfig.nodejs.json",
-  "include": ["**/*.ts", "**/*.js", "**/*.mjs"]
+  "include": ["**/*.ts", "**/*.js", "**/*.mjs"],
+  "exclude": ["dist"]
 }
