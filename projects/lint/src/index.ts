@@ -1,41 +1,38 @@
-import { defineConfig, globalIgnores } from "eslint/config";
-import globals from "globals";
+import { defineConfig } from "oxlint";
 import { jsonConfigs } from "./configs/json.ts";
 import { commonConfigs, jsConfigs, tsConfigs } from "./configs/languages.ts";
 import { devConfigs } from "./configs/nodejs.ts";
 import { vitestConfigs } from "./configs/vitest.ts";
 import type { CodeExtensions } from "./utils.ts";
-import type { Linter } from "eslint";
 
-export const core: Linter.Config[] = defineConfig([
-  globalIgnores([
+export const core = defineConfig({
+  ignorePatterns: [
     "package-lock.json",
     "npm-shrinkwrap.json",
     ".svelte-kit/",
     "build/",
     "dist/",
     "tmp/",
-  ]),
-  {
-    files: ["**/*"],
-    linterOptions: {
-      noInlineConfig: false,
-      reportUnusedDisableDirectives: "error",
-    },
-  },
-  {
-    extends: [jsConfigs, tsConfigs, commonConfigs, devConfigs, vitestConfigs, jsonConfigs],
-  },
-]);
+  ],
 
-export const vanilla: Linter.Config[] = defineConfig([
-  {
-    files: ["**/*.js", "**/*.mjs", "**/*.ts", "**/*.mts"],
-    languageOptions: {
-      globals: globals.browser,
-    },
+  extends: [jsConfigs, tsConfigs, commonConfigs, devConfigs, vitestConfigs, jsonConfigs],
+
+  categories: {
+    correctness: "error",
+    nursery: "error",
+    pedantic: "error",
+    perf: "error",
+    restriction: "error",
+    style: "warn",
+    suspicious: "error",
   },
-]);
+});
+
+export const vanilla = defineConfig({
+  env: {
+    browser: true,
+  },
+});
 
 export { nodejsConfigs as nodejs, unbundledConfigs as unbundled } from "./configs/nodejs.ts";
 
