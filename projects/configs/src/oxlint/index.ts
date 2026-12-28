@@ -9,3 +9,4 @@ export const vanilla = defineConfig({
 });
 
 export { nodejsConfigs as nodejs, unbundledConfigs as unbundled } from "./nodejs.ts";
+export { react, nextjs } from "./react.ts";
