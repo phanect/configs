@@ -2,9 +2,12 @@ import { defineConfig } from "oxlint";
 
 export const react = defineConfig({
   plugins: ["react"],
+  rules: {
+    "react/jsx-filename-extension": ["error", { extensions: [".jsx", ".tsx"] }],
+  },
   overrides: [
     {
-      files: ["**/*.{js,mjs,cjs,jsx,ts,mts,cts,tsx}"],
+      files: ["**/*.{jsx,tsx}"],
 
       env: {
         browser: true,
@@ -12,8 +15,6 @@ export const react = defineConfig({
 
       plugins: ["react", "jsx-a11y"],
       rules: {
-        // TODO This rule does not work with ESLint v10 as of 2026/04/21
-        // "react/jsx-filename-extension": [ "error", { extensions: [ ".jsx", ".tsx" ]}],
         "react/react-in-jsx-scope": "off",
         "jsx-a11y/anchor-ambiguous-text": [
           "error",
