@@ -8,9 +8,8 @@ import { type CodeExtensions, type JsExtensions, type TsExtensions } from "../ut
 import type { Linter } from "eslint";
 
 const prefixRequiredRules: Linter.RulesRecord = {
-  // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
-  "typescript/dot-notation": ["error", {}],
-  "no-empty-function": ["error", { allow: [] }],
+  "typescript/dot-notation": "error",
+  "no-empty-function": "error",
 
   "no-unused-expressions": [
     "error",
