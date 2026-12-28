@@ -32,8 +32,6 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       //
       // Off
       //
-      // Only enable in TypeScript. Use no-duplicate-imports for JS.
-      "import/no-duplicates": "off",
       // Only enable in JavaScript. In TypeScript, tsc checks it
       "import/no-unresolved": "off",
     },
@@ -45,8 +43,6 @@ export const jsConfigs: Linter.Config[] = defineConfig([
     files: ["**/*.js", "**/*.mjs", "**/*.jsx"] as JsExtensions,
     extends: [js.configs.recommended, jsdoc.configs?.["flat/recommended"]],
     rules: {
-      "no-duplicate-imports": "error",
-
       "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
     },
   },
@@ -75,11 +71,6 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       },
     },
     rules: {
-      //
-      // Errors
-      //
-      "import/no-duplicates": "error",
-
       //
       // Off
       //

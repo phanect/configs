@@ -86,6 +86,7 @@ export const core = defineConfig({
     ],
 
     "import/no-deprecated": "warn",
+    "import/no-duplicates": "error",
     "promise/prefer-await-to-callbacks": "error",
     "promise/prefer-await-to-then": "error",
 
