@@ -26,12 +26,23 @@ export const core = defineConfig({
     style: "warn",
     suspicious: "error",
   },
+  plugins: ["import", "jsdoc", "promise"],
 
   rules: {
+    //
+    // Errors
+    //
+
     // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
     "dot-notation": ["error", {}],
+    "no-async-promise-executor": "error",
+    // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
     "no-empty-function": ["error", { allow: [] }],
-
+    "no-misleading-character-class": "error",
+    "no-param-reassign": "error",
+    "no-return-await": "error",
+    "no-script-url": "error",
+    "no-template-curly-in-string": "error",
     "no-unused-expressions": [
       "error",
       {
@@ -40,7 +51,7 @@ export const core = defineConfig({
         allowTaggedTemplates: true,
       },
     ],
-
+    "no-unused-labels": "error",
     // Use ESLint's `no-unused-vars` rather than tsc's `noUnusedLocals` & `noUnusedParameters`
     // to flexibly ignore the files.
     // With `noUnusedLocals`, `tsc` checks all the files imported, even if it is gitignore'd.
@@ -51,12 +62,75 @@ export const core = defineConfig({
         varsIgnorePattern: "^_+$",
       },
     ],
+    "no-var": "error",
+    "no-whitespace-before-property": "error",
+    "prefer-const": [
+      "error",
+      {
+        destructuring: "all",
+        ignoreReadBeforeAssign: true,
+      },
+    ],
+    "prefer-spread": "error",
+    "unicode-bom": ["error", "never"],
 
+    "import/no-deprecated": "warn",
+    "promise/prefer-await-to-callbacks": "error",
+    "promise/prefer-await-to-then": "error",
+
+    //
+    // Warnings: JSDoc
+    // JSDoc rules should not be reported as errors but warnings
+    //
+    "jsdoc/check-syntax": "warn",
+    "jsdoc/require-hyphen-before-param-description": "warn",
+
+    //
+    // Warnings - styles
+    // These are just a preference in coding style.
+    // Following rules doesn't reduce quality or readability
+    //
+    curly: "warn",
+    "one-var": ["warn", "never"],
+    "prefer-arrow-callback": "warn",
+
+    // Require file extensions in `import`s
+    "import/extensions": [
+      "warn",
+      "always",
+      {
+        checkTypeImports: true,
+        ignorePackages: true,
+      },
+    ],
+
+    //
+    // Off
+    //
+    "arrow-body-style": "off",
+    "no-console": "off",
     // Unnecessary stylistic issue
     "no-use-before-define": "off",
     // Sometimes API requires async function as callback, and you don't use await
     // in the function. In such case, it is difficult to follow require-await.
     "require-await": "off",
+
+    // Replaced rules by oxfmt
+    "jsdoc/check-alignment": "off",
+    "jsdoc/multiline-blocks": "off",
+    "jsdoc/no-multi-asterisks": "off",
+    "jsdoc/tag-lines": "off",
+
+    // Avoid too much efforts for typing in JavaScript
+    "jsdoc/reject-function-type": "off",
+    "jsdoc/require-jsdoc": "off",
+    "jsdoc/require-description-complete-sentence": "off",
+  },
+  settings: {
+    "import/ignore": [
+      "node_modules",
+      "vitest", // not working with import/named
+    ],
   },
 });
 
