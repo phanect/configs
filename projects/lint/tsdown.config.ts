@@ -2,7 +2,7 @@ import { defineConfig } from "tsdown";
 
 export default defineConfig({
   entry: {
-    eslint: "src/eslint.ts",
+    index: "src/index.ts",
   },
   format: "esm",
   dts: true,
