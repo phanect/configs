@@ -2,7 +2,7 @@ import * as tsParser from "@typescript-eslint/parser";
 import sveltePlugin from "eslint-plugin-svelte";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
-import type { CodeExtensions } from "@phanect/lint";
+import type { CodeExtensions } from "@phanect/configs/eslint";
 import type { Linter } from "eslint";
 
 export const svelte: Linter.Config[] = defineConfig([

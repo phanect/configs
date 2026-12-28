@@ -26,6 +26,12 @@
     "./oxfmt": {
       "types": "./dist/oxfmt.d.mts",
       "default": "./dist/oxfmt.mjs"
+    },
+    "./eslint": {
+      "import": {
+        "types": "./dist/eslint.d.mts",
+        "default": "./dist/eslint.mjs"
+      }
     }
   },
   "publishConfig": {
@@ -37,18 +43,28 @@
     "lint": "tsc --noEmit"
   },
   "devDependencies": {
+    "@eslint/css": "^2.0.0",
     "@types/node": "^26.6.12",
+    "eslint": "^10.0.2",
+    "eslint-plugin-jsonc": "^3.1.1",
     "jiti": "^2.5.1",
     "oxfmt": "0.84.0",
     "tsdown": "0.23.12",
     "typescript": "^6.0.2"
   },
   "peerDependencies": {
+    "@eslint/css": "^2.0.0",
     "@types/node": "22.x || 24.x || >=26.x",
+    "eslint": "^10.0.2",
+    "eslint-plugin-jsonc": "^3.1.1",
     "oxfmt": "*",
+    "tsrs": "*",
     "typescript": "^6.0.2"
   },
   "peerDependenciesMeta": {
+    "eslint": {
+      "optional": true
+    },
     "oxfmt": {
       "optional": true
     }
