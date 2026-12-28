@@ -12,9 +12,6 @@ switch (foo) {
     console.log("default");
 }
 
-// URL is not reported by n/no-unsupported-features/node-builtins when you use phanect/js rule.
-new URL("https://example.com");
-
 // comma-dangle for functions
 console.log("Very very very very very very very long argument which requires line break");
 

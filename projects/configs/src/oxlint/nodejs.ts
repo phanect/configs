@@ -1,8 +1,6 @@
 import { defineConfig } from "oxlint";
 import type { CodeExtensions } from "../utils.ts";
 
-const latestNodejsLtsVersion = 24;
-
 const devConfigPatterns: string[] = [
   ".config/*.{js,mjs,ts,mts,jsx,tsx}", // ./config/ directory proposal by @pi0 https://github.com/pi0/config-dir
   "**/*.config.{js,mjs,ts,mts,jsx,tsx}",
@@ -38,13 +36,6 @@ const nodejsBaseConfigs = defineConfig({
     // Use `throw new Error()` instead of `process.exit(1)` as the official doc recommends
     // https://nodejs.org/docs/latest-v22.x/api/process.html#process_process_exit_code
     "unicorn/no-process-exit": "error",
-
-    "node/no-unsupported-features/node-builtins": [
-      "error",
-      {
-        allowExperimental: true,
-      },
-    ],
 
     "no-restricted-imports": [
       "error",
@@ -91,23 +82,13 @@ const nodejsBaseConfigs = defineConfig({
     ],
 
     "unicorn/prefer-node-protocol": "error", // Prefer `import { ... } from "node:fs"` to `"fs"`
-    "node/prefer-promises/dns": "error",
-    "node/prefer-promises/fs": "error",
 
     //
     // Off
     //
 
-    // Duplicate of import/no-unresolved
-    "node/no-missing-import": "off",
-
     // This rule also forbids user-defined functions endswith `Sync`
     "node/no-sync": "off",
-
-    // Only enable these rules on `phanective/with-deps` ruleset
-    "node/no-extraneous-import": "off",
-    "node/no-unpublished-import": "off",
-    "node/no-unpublished-require": "off",
   },
 });
 
@@ -137,45 +118,6 @@ export const devConfigs = defineConfig({
     {
       ...nodejsBaseConfigs,
       files: devConfigPatterns,
-      rules: {
-        ...nodejsBaseConfigs.rules,
-        // Mise file tasks needs shebangs
-        "node/hashbang": "off",
-        "node/no-unsupported-features/node-builtins": [
-          "error",
-          {
-            version: `>=${latestNodejsLtsVersion}`,
-            allowExperimental: true,
-          },
-        ],
-        "node/no-extraneous-import": "off",
-      },
-    },
-  ],
-});
-
-export const unbundledConfigs = defineConfig({
-    // `env` is inherited by `extends` only when it is in `overrides`.
-  overrides: [
-    {
-      ...nodejsBaseConfigs,
-      files: [
-        "**/*.js",
-        "**/*.mjs",
-        "**/*.jsx",
-        "**/*.ts",
-        "**/*.mts",
-        "**/*.tsx",
-        "**/*.vue",
-        "**/*.svelte",
-        "**/*.astro",
-      ] as const satisfies CodeExtensions,
-      rules: {
-        ...nodejsBaseConfigs.rules,
-        "node/no-extraneous-import": "error",
-        "node/no-unpublished-import": "error",
-        "node/no-unpublished-require": "error",
-      },
     },
   ],
 });

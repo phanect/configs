@@ -55,7 +55,6 @@ export const core = defineConfig({
         varsIgnorePattern: "^_+$",
       },
     ],
-    "no-whitespace-before-property": "error",
     "no-var": "error",
     "prefer-const": [
       "error",
@@ -79,7 +78,6 @@ export const core = defineConfig({
     // Warnings: JSDoc
     // JSDoc rules should not be reported as errors but warnings
     //
-    "jsdoc/check-syntax": "warn",
     "jsdoc/require-hyphen-before-param-description": "warn",
 
     //
@@ -114,35 +112,14 @@ export const core = defineConfig({
 
     // Only enable in TypeScript. Use no-duplicate-imports for JS.
     "import/no-duplicates": "off",
-    // Only enable in JavaScript. In TypeScript, tsc checks it
-    "import/no-unresolved": "off",
-
-    // Replaced rules by oxfmt
-    "jsdoc/check-alignment": "off",
-    "jsdoc/multiline-blocks": "off",
-    "jsdoc/no-multi-asterisks": "off",
-    "jsdoc/tag-lines": "off",
-
-    // Avoid too much efforts for typing in JavaScript
-    "jsdoc/reject-function-type": "off",
-    "jsdoc/require-jsdoc": "off",
-    "jsdoc/require-description-complete-sentence": "off",
 
     "arrow-body-style": "off",
-  },
-  settings: {
-    "import/ignore": [
-      "node_modules",
-      "vitest", // not working with import/named
-    ],
   },
   overrides: [
     {
       files: ["**/*.js", "**/*.mjs", "**/*.jsx"] as JsExtensions,
       rules: {
         "no-duplicate-imports": "error",
-
-        "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
       },
     },
     {
@@ -202,35 +179,6 @@ export const core = defineConfig({
         "typescript/no-inferrable-types": "off",
 
         "typescript/no-this-alias": "off",
-
-        // These rules may warn new ES syntax which is supported by TypeScript (e.g. import)
-        "n/no-unsupported-features/es-builtins": "off",
-        "n/no-unsupported-features/es-syntax": "off",
-      },
-      settings: {
-        jsdoc: {
-          mode: "typescript", // TODO Check if this setting is required.
-        },
-        "import/resolver": {
-          typescript: {
-            extensions: [
-              ".js",
-              ".mjs",
-              ".cjs",
-              ".ts",
-              ".mts",
-              ".cts",
-              ".d.ts",
-              ".json",
-              ".jsx",
-              ".tsx",
-              ".vue",
-              ".svelte",
-              ".astro",
-            ],
-            alwaysTryTypes: true,
-          },
-        },
       },
     },
   ],
