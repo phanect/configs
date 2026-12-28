@@ -1,4 +1,6 @@
 {
+  "$schema": "https://json.schemastore.org/tsconfig",
+
   "extends": "./configs/ts/tsconfig.nodejs.json",
   "include": ["**/*.ts", "**/*.js", "**/*.mjs"],
   "exclude": ["dist"]
