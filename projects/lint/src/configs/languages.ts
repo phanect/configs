@@ -28,13 +28,7 @@ export const commonConfigs: Linter.Config[] = defineConfig([
       sourceType: "module",
     },
 
-    rules: {
-      //
-      // Off
-      //
-      // Only enable in JavaScript. In TypeScript, tsc checks it
-      "import/no-unresolved": "off",
-    },
+    rules: {},
   },
 ]);
 
@@ -42,9 +36,7 @@ export const jsConfigs: Linter.Config[] = defineConfig([
   {
     files: ["**/*.js", "**/*.mjs", "**/*.jsx"] as JsExtensions,
     extends: [js.configs.recommended, jsdoc.configs?.["flat/recommended"]],
-    rules: {
-      "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
-    },
+    rules: {},
   },
 ]);
 
@@ -70,15 +62,7 @@ export const tsConfigs: Linter.Config[] = defineConfig([
         projectService: true,
       },
     },
-    rules: {
-      //
-      // Off
-      //
-
-      // These rules may warn new ES syntax which is supported by TypeScript (e.g. import)
-      "n/no-unsupported-features/es-builtins": "off",
-      "n/no-unsupported-features/es-syntax": "off",
-    },
+    rules: {},
     settings: {
       jsdoc: {
         mode: "typescript", // TODO Check if this setting is required.
