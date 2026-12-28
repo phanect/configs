@@ -79,49 +79,10 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       // Errors
       //
       "import/no-duplicates": "error",
-      "@typescript-eslint/await-thenable": "error",
-      "@typescript-eslint/ban-ts-comment": [
-        "error",
-        {
-          "ts-check": false,
-          "ts-ignore": true,
-          "ts-expect-error": "allow-with-description",
-          "ts-nocheck": "allow-with-description",
-        },
-      ],
-
-      //
-      // Warnings
-      //
-      "@typescript-eslint/adjacent-overload-signatures": "warn",
-      "@typescript-eslint/prefer-for-of": "warn",
-      "@typescript-eslint/prefer-nullish-coalescing": "warn",
-      "@typescript-eslint/prefer-optional-chain": "warn",
-
-      //
-      // Warnings - style
-      //
-      "@typescript-eslint/consistent-type-definitions": ["warn", "type"],
-      "@typescript-eslint/consistent-type-imports": [
-        "error",
-        {
-          prefer: "type-imports",
-          fixStyle: "separate-type-imports",
-          disallowTypeAnnotations: true,
-        },
-      ],
 
       //
       // Off
       //
-
-      // Too strict. Return types are not written in the library and framework documents
-      // and I often spend too much time to investigate which return type should be added.
-      "@typescript-eslint/explicit-function-return-type": "off",
-      // Sometimes I want to declare variables with types to emphasize the type.
-      "@typescript-eslint/no-inferrable-types": "off",
-
-      "@typescript-eslint/no-this-alias": "off",
 
       // These rules may warn new ES syntax which is supported by TypeScript (e.g. import)
       "n/no-unsupported-features/es-builtins": "off",

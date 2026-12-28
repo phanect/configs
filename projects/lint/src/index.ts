@@ -74,14 +74,30 @@ export const core = defineConfig({
     "prefer-spread": "error",
     "unicode-bom": ["error", "never"],
 
+    "typescript/await-thenable": "error",
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-check": false,
+        "ts-ignore": true,
+        "ts-expect-error": "allow-with-description",
+        "ts-nocheck": "allow-with-description",
+      },
+    ],
+
     "import/no-deprecated": "warn",
     "promise/prefer-await-to-callbacks": "error",
     "promise/prefer-await-to-then": "error",
 
     //
-    // Warnings: JSDoc
-    // JSDoc rules should not be reported as errors but warnings
+    // Warnings
     //
+    "typescript/adjacent-overload-signatures": "warn",
+    "typescript/prefer-for-of": "warn",
+    "typescript/prefer-nullish-coalescing": "warn",
+    "typescript/prefer-optional-chain": "warn",
+
+    // JSDoc rules should not be reported as errors but warnings
     "jsdoc/check-syntax": "warn",
     "jsdoc/require-hyphen-before-param-description": "warn",
 
@@ -93,6 +109,16 @@ export const core = defineConfig({
     curly: "warn",
     "one-var": ["warn", "never"],
     "prefer-arrow-callback": "warn",
+
+    "typescript/consistent-type-definitions": ["warn", "type"],
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        prefer: "type-imports",
+        fixStyle: "separate-type-imports",
+        disallowTypeAnnotations: true,
+      },
+    ],
 
     // Require file extensions in `import`s
     "import/extensions": [
@@ -114,6 +140,13 @@ export const core = defineConfig({
     // Sometimes API requires async function as callback, and you don't use await
     // in the function. In such case, it is difficult to follow require-await.
     "require-await": "off",
+
+    // Too strict. Return types are not written in the library and framework documents
+    // and I often spend too much time to investigate which return type should be added.
+    "typescript/explicit-function-return-type": "off",
+    // Sometimes I want to declare variables with types to emphasize the type.
+    "typescript/no-inferrable-types": "off",
+    "typescript/no-this-alias": "off",
 
     // Replaced rules by oxfmt
     "jsdoc/check-alignment": "off",
