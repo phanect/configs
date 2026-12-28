@@ -4,13 +4,12 @@ import jsdoc from "eslint-plugin-jsdoc";
 import promise from "eslint-plugin-promise";
 import { defineConfig } from "eslint/config";
 import ts from "typescript-eslint";
-import { toTSRules, type CodeExtensions, type JsExtensions, type TsExtensions } from "../utils.ts";
+import { type CodeExtensions, type JsExtensions, type TsExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
 
-/** Rules to be prefixed with "@typescript-eslint/" when they are applied to TS */
 const prefixRequiredRules: Linter.RulesRecord = {
   // Workaround: Empty options are required as of @typescript-eslint v8.14.0 due to its bug
-  "dot-notation": ["error", {}],
+  "typescript/dot-notation": ["error", {}],
   "no-empty-function": ["error", { allow: [] }],
 
   "no-unused-expressions": [
@@ -40,6 +39,7 @@ const prefixRequiredRules: Linter.RulesRecord = {
   // Sometimes API requires async function as callback, and you don't use await
   // in the function. In such case, it is difficult to follow require-await.
   "require-await": "off",
+  "typescript/require-await": "off",
 };
 
 /**
@@ -196,7 +196,7 @@ export const tsConfigs: Linter.Config[] = defineConfig([
       },
     },
     rules: {
-      ...toTSRules(prefixRequiredRules),
+      ...prefixRequiredRules,
 
       //
       // Errors
