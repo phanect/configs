@@ -160,11 +160,6 @@ export const jsConfigs: Linter.Config[] = defineConfig([
     rules: {
       ...prefixRequiredRules,
 
-      // This rule also disallows "use strict"; in module-based code including TypeScript.
-      // You can still add "use strict"; in each source TypeScript code,
-      // so I enable this rule only for JavaScript
-      strict: ["error", "safe"],
-
       "no-duplicate-imports": "error",
 
       "import/no-unresolved": ["error", { ignore: ["vitest/config"] }],
