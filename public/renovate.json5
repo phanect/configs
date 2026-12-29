@@ -68,7 +68,7 @@
       groupName: "linters",
       matchDatasources: ["npm"],
       matchPackageNames: [
-        "@phanect/lint",
+        "@phanect/configs",
         "@phanect/lint-*",
         "eslint",
         "eslint-*",
