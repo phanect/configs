@@ -7,23 +7,23 @@ import type { Linter } from "eslint";
 const latestNodejsLtsVersion = 24;
 
 const devConfigPatterns: string[] = [
-  ".config/*.@(js|mjs|ts|mts|jsx|tsx)", // ./config/ directory proposal by @pi0 https://github.com/pi0/config-dir
-  "**/*.config.@(js|mjs|ts|mts|jsx|tsx)",
+  ".config/*.{js,mjs,ts,mts,jsx,tsx}", // ./config/ directory proposal by @pi0 https://github.com/pi0/config-dir
+  "**/*.config.{js,mjs,ts,mts,jsx,tsx}",
   // build scripts
-  "**/script/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/scripts/**/*.@(js|mjs|ts|mts|jsx|tsx)",
+  "**/script/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/scripts/**/*.{js,mjs,ts,mts,jsx,tsx}",
   // testcases
-  "**/test/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/tests/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/spec/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/specs/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/*.test.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/*.spec.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/.config/mise/tasks/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/.mise/tasks/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/.mise-tasks/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/mise/tasks/**/*.@(js|mjs|ts|mts|jsx|tsx)",
-  "**/mise-tasks/**/*.@(js|mjs|ts|mts|jsx|tsx)",
+  "**/test/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/tests/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/spec/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/specs/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/*.test.{js,mjs,ts,mts,jsx,tsx}",
+  "**/*.spec.{js,mjs,ts,mts,jsx,tsx}",
+  "**/.config/mise/tasks/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/.mise/tasks/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/.mise-tasks/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/mise/tasks/**/*.{js,mjs,ts,mts,jsx,tsx}",
+  "**/mise-tasks/**/*.{js,mjs,ts,mts,jsx,tsx}",
 ];
 
 const nodejsBaseConfigs: Linter.Config[] = defineConfig([
