@@ -41,7 +41,6 @@ export const core = defineConfig({
     "no-empty-function": "error",
     "no-misleading-character-class": "error",
     "no-param-reassign": "error",
-    "no-return-await": "error",
     "no-script-url": "error",
     "no-template-curly-in-string": "error",
     "no-unused-expressions": [
@@ -79,8 +78,9 @@ export const core = defineConfig({
 
     // Also required in JavaScript
     "typescript/dot-notation": "error",
+    "typescript/return-await": "error",
 
-    "import/no-deprecated": "warn",
+    "typescript/no-deprecated": "warn",
     "promise/prefer-await-to-callbacks": "error",
     "promise/prefer-await-to-then": "error",
 

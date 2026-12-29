@@ -28,7 +28,7 @@ const nodejsBaseConfigs = defineConfig({
     node: true,
   },
 
-  plugins: ["node"],
+  plugins: ["node", "unicorn"],
 
   rules: {
     //
@@ -37,7 +37,7 @@ const nodejsBaseConfigs = defineConfig({
 
     // Use `throw new Error()` instead of `process.exit(1)` as the official doc recommends
     // https://nodejs.org/docs/latest-v22.x/api/process.html#process_process_exit_code
-    "node/no-process-exit": "error",
+    "unicorn/no-process-exit": "error",
 
     "node/no-unsupported-features/node-builtins": [
       "error",
@@ -46,29 +46,51 @@ const nodejsBaseConfigs = defineConfig({
       },
     ],
 
-    // Use global one for standard JavaScript APIs.
-    "node/prefer-global/console": "error",
-    "node/prefer-global/text-decoder": "error",
-    "node/prefer-global/text-encoder": "error",
-    "node/prefer-global/url": "error",
-    "node/prefer-global/url-search-params": "error",
+    "no-restricted-imports": [
+      "error",
+      {
+        paths: [
+          // Use global one for standard JavaScript APIs.
+          ...["console", "node:console"].map((name) => ({
+            name,
+            message: "Use the global variable `console` instead.",
+          })),
+          ...["url", "node:url"].map((name) => ({
+            name,
+            importNames: ["URL", "URLSearchParams"],
+            message: "Use the global variable instead.",
+          })),
+          ...["util", "node:util"].map((name) => ({
+            name,
+            importNames: ["TextDecoder", "TextEncoder"],
+            message: "Use the global variable instead.",
+          })),
 
-    // Use global `process` because `process.env.*` is required for
-    // frontend code in some frameworks such as Next.js.
-    //
-    // e.g. In the following frontend code of Next.js, `NEXT_PUBLIC_ENV_VAR`
-    // is not accessible
-    //
-    // ```js
-    // import { env } from "node:process";
-    // console.log(env.NEXT_PUBLIC_ENV_VAR); // ERROR
-    // ```
-    "node/prefer-global/process": ["error", "always"],
+          // Use global `process` because `process.env.*` is required for
+          // frontend code in some frameworks such as Next.js.
+          //
+          // e.g. In the following frontend code of Next.js, `NEXT_PUBLIC_ENV_VAR`
+          // is not accessible
+          //
+          // ```js
+          // import { env } from "node:process";
+          // console.log(env.NEXT_PUBLIC_ENV_VAR); // ERROR
+          // ```
+          ...["process", "node:process"].map((name) => ({
+            name,
+            message: "Use the global variable `process` instead.",
+          })),
+        ],
+      },
+    ],
 
     // Import or require Node.js-specific APIs.
-    "node/prefer-global/buffer": ["error", "never"],
+    "no-restricted-globals": [
+      "error",
+      { name: "Buffer", message: "Import `Buffer` from `node:buffer` instead." },
+    ],
 
-    "node/prefer-node-protocol": "error", // Prefer `import { ... } from "node:fs"` to `"fs"`
+    "unicorn/prefer-node-protocol": "error", // Prefer `import { ... } from "node:fs"` to `"fs"`
     "node/prefer-promises/dns": "error",
     "node/prefer-promises/fs": "error",
 
