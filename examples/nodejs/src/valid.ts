@@ -17,7 +17,7 @@ switch (foo) {
 // comma-dangle for functions
 console.log("Very very very very very very very long argument which requires line break");
 
-/* eslint-disable promise/prefer-await-to-callbacks */
+/* oxlint-disable promise/prefer-await-to-callbacks */
 // aliasing `this` is allowed (@typescript-eslint/no-this-alias is disabled)
 function funcRequiresCallback(callback: () => void): void {
   callback();
@@ -26,7 +26,7 @@ const self = this;
 funcRequiresCallback(() => {
   console.log(self);
 });
-/* eslint-enable promise/prefer-await-to-callbacks */
+/* oxlint-enable promise/prefer-await-to-callbacks */
 
 // require-await is disabled
 // and allow floating async function with `void` prefix

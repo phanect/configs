@@ -1,4 +1,4 @@
-import { core } from "@phanect/lint";
+import { core } from "@phanect/configs/eslint";
 import { astro } from "@phanect/lint-astro";
 import { defineConfig } from "eslint/config";
 

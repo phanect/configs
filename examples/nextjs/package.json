@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "eslint"
+    "lint": "oxlint"
   },
   "dependencies": {
     "next": "^16.0.5",
@@ -12,13 +12,13 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@phanect/lint": "workspace:*",
-    "@phanect/lint-react": "workspace:*",
+    "@phanect/configs": "workspace:*",
     "@tailwindcss/postcss": "^4.1.17",
     "@types/node": "^26.6.12",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
     "babel-plugin-react-compiler": "^1.0.0",
+    "oxlint": "^1.99.0",
     "tailwindcss": "^4.1.17",
     "typescript": "^6.0.2"
   }
