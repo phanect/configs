@@ -31,6 +31,8 @@ export const vitestConfigs = defineConfig({
         // Off
         //
         "vitest/no-conditional-expect": "off",
+        "vitest/no-hooks": "off",
+        "vitest/no-importing-vitest-globals": "off",
         "vitest/require-top-level-describe": "off",
       },
     },

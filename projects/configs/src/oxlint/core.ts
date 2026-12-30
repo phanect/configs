@@ -12,6 +12,8 @@ export const core = defineConfig({
 
   categories: {
     correctness: "error",
+    perf: "error",
+    suspicious: "error",
   },
   env: {
     builtin: true,
@@ -55,6 +57,8 @@ export const core = defineConfig({
         varsIgnorePattern: "^_+$",
       },
     ],
+    // Stylesheets are imported only for side effects.
+    "import/no-unassigned-import": ["error", { allow: ["**/*.{css,scss,sass,less}"] }],
     "no-var": "error",
     "prefer-const": [
       "error",
@@ -69,8 +73,10 @@ export const core = defineConfig({
     // Also required in JavaScript
     "typescript/dot-notation": "error",
     "typescript/return-await": "error",
-
     "typescript/no-deprecated": "warn",
+
+    "unicorn/numeric-separators-style": ["warn", { number: { minimumDigits: 7 } }],
+    "unicorn/no-null": "error",
     "promise/prefer-await-to-callbacks": "error",
     "promise/prefer-await-to-then": "error",
 
@@ -88,6 +94,15 @@ export const core = defineConfig({
     curly: "warn",
     "one-var": ["warn", "never"],
     "prefer-arrow-callback": "warn",
+    "unicorn/import-style": [
+      "warn",
+      {
+        extendDefaultStyles: true,
+        styles: {
+          "node:path": { named: true, default: false },
+        },
+      },
+    ],
 
     // Require file extensions in `import`s
     "import/extensions": [
@@ -102,17 +117,33 @@ export const core = defineConfig({
     //
     // Off
     //
+
+    // Some words (e.g. programming symbols) should not be capitalized even if they are in the beginning of the sentence.
+    "capitalized-comments": "off",
+    // Node.js CLI tools requires `console.*()`).
     "no-console": "off",
+    // I think inline comments are sometimes more readable than block comments.
+    "no-inline-comments": "off",
+    // Conflicts to `unicorn/no-null`.
+    "no-undefined": "off",
     // Unnecessary stylistic issue
     "no-use-before-define": "off",
     // Sometimes API requires async function as callback, and you don't use await
     // in the function. In such case, it is difficult to follow require-await.
+    // `typescript/no-floating-promises` is better alternative because it also
+    // forbids async functions usage, while it can allow exceptions by
+    // explicitly adding `void` before the async functions.
     "require-await": "off",
     "typescript/require-await": "off",
-
+    // I sometimes want to sort keys manually.
+    "sort-keys": "off",
+    // I sometimes prefer non-grouped exports
+    "import/group-exports": "off",
     // Only enable in TypeScript. Use no-duplicate-imports for JS.
     "import/no-duplicates": "off",
-
+    // I prefer named export
+    "import/no-named-export": "off",
+    "import/prefer-default-export": "off",
     "arrow-body-style": "off",
   },
   overrides: [
@@ -172,9 +203,6 @@ export const core = defineConfig({
         // Off
         //
 
-        // Too strict. Return types are not written in the library and framework documents
-        // and I often spend too much time to investigate which return type should be added.
-        "typescript/explicit-function-return-type": "off",
         // Sometimes I want to declare variables with types to emphasize the type.
         "typescript/no-inferrable-types": "off",
 

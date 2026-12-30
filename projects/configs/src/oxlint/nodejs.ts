@@ -89,6 +89,9 @@ const nodejsBaseConfigs = defineConfig({
 
     // This rule also forbids user-defined functions endswith `Sync`
     "node/no-sync": "off",
+    // This rule is for CommonJS. I no longer use CommonJS.
+    "node/no-top-level-await": "off",
+    "import/no-nodejs-modules": "off",
   },
 });
 

@@ -47,4 +47,17 @@ export const react = defineConfig({
 export const nextjs = defineConfig({
   extends: [react],
   plugins: ["nextjs"],
+  rules: {
+    "import/no-unassigned-import": [
+      "error",
+      {
+        allow: [
+          "**/*.{css,scss,sass,less}",
+          // Next.js-specific
+          "server-only",
+          "client-only",
+        ],
+      },
+    ],
+  },
 });
