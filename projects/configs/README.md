@@ -23,10 +23,7 @@ tsconfig.json
   ],
   "compilerOptions": {
     // add `dom` for frontend projects
-    "lib": [
-      "esnext",
-      "dom"
-    ],
+    "lib": ["esnext", "dom"],
     "types": [
       // add for Cloudflare Workers projects
       "@cloudflare/workers-types",

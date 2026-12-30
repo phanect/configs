@@ -29,5 +29,5 @@ for (const pkgJson of pkgJsons) {
     pkgJson.content.version = newVersion;
   }
 
-  await writeFile(pkgJson.path, JSON.stringify(pkgJson.content, null, 2) + "\n");
+  await writeFile(pkgJson.path, `${JSON.stringify(pkgJson.content, null, 2)}\n`);
 }

@@ -7,11 +7,13 @@ console.log(foo, hoge);
 
 // SwitchCase
 switch (foo) {
-  case "bar":
+  case "bar": {
     console.log("bar");
     break;
-  default:
+  }
+  default: {
     console.log("default");
+  }
 }
 
 // comma-dangle for functions
