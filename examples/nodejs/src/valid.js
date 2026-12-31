@@ -33,4 +33,4 @@ funcRequiresCallback(() => {
 async function asyncFunctionWithoutAwait() {
   console.log();
 }
-asyncFunctionWithoutAwait();
+void asyncFunctionWithoutAwait();
