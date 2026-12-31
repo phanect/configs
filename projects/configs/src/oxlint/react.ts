@@ -3,7 +3,11 @@ import { defineConfig } from "oxlint";
 export const react = defineConfig({
   plugins: ["react"],
   rules: {
+    "react/display-name": "error",
     "react/jsx-filename-extension": ["error", { extensions: [".jsx", ".tsx"] }],
+    "react/jsx-no-target-blank": "error",
+    "react/no-unescaped-entities": "error",
+    "react/no-unknown-property": "error",
   },
   overrides: [
     {

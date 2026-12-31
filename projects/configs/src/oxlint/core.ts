@@ -31,9 +31,14 @@ export const core = defineConfig({
     // Errors
     //
     "no-async-promise-executor": "error",
+    "no-case-declarations": "error",
+    "no-empty": "error",
     "no-empty-function": "error",
+    "no-fallthrough": "error",
     "no-misleading-character-class": "error",
     "no-param-reassign": "error",
+    "no-prototype-builtins": "error",
+    "no-regex-spaces": "error",
     "no-script-url": "error",
     "no-template-curly-in-string": "error",
     "no-unused-expressions": [
@@ -45,6 +50,7 @@ export const core = defineConfig({
       },
     ],
     "no-unused-labels": "error",
+    "no-useless-assignment": "error",
     // Use Oxlint's `no-unused-vars` rather than
     // tsc's `noUnusedLocals` & `noUnusedParameters` to
     // flexibly ignore the files. With `noUnusedLocals`,
@@ -77,6 +83,7 @@ export const core = defineConfig({
 
     "unicorn/numeric-separators-style": ["warn", { number: { minimumDigits: 7 } }],
     "unicorn/no-null": "error",
+    "promise/catch-or-return": "error",
     "promise/prefer-await-to-callbacks": "error",
     "promise/prefer-await-to-then": "error",
 
@@ -166,6 +173,7 @@ export const core = defineConfig({
         //
         // Errors
         //
+        "no-array-constructor": "error",
         "import/no-duplicates": "error",
         "typescript/await-thenable": "error",
         "typescript/ban-ts-comment": [
@@ -177,6 +185,20 @@ export const core = defineConfig({
             "ts-nocheck": "allow-with-description",
           },
         ],
+        "typescript/no-empty-object-type": "error",
+        "typescript/no-explicit-any": "error",
+        "typescript/no-misused-promises": "error",
+        "typescript/no-namespace": "error",
+        "typescript/no-require-imports": "error",
+        "typescript/no-unsafe-argument": "error",
+        "typescript/no-unsafe-assignment": "error",
+        "typescript/no-unsafe-call": "error",
+        "typescript/no-unsafe-function-type": "error",
+        "typescript/no-unsafe-member-access": "error",
+        "typescript/no-unsafe-return": "error",
+        "typescript/only-throw-error": "error",
+        "typescript/prefer-promise-reject-errors": "error",
+        "typescript/restrict-plus-operands": "error",
 
         //
         // Warnings
