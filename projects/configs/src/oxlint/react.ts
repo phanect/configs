@@ -42,11 +42,6 @@ export const react = defineConfig({
       },
     },
   ],
-  settings: {
-    react: {
-      version: "19", // "detect" is not supported by Oxlint
-    },
-  },
 });
 
 export const nextjs = defineConfig({

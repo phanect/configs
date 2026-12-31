@@ -35,9 +35,4 @@ export const vitestConfigs = defineConfig({
       },
     },
   ],
-  settings: {
-    vitest: {
-      typecheck: true,
-    },
-  },
 });

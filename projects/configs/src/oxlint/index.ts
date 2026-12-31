@@ -17,6 +17,15 @@ export const ignorePatterns = [
   "**/.svelte-kit/**",
 ];
 
+export const settings = {
+  react: {
+    version: "19", // "detect" is not supported by Oxlint
+  },
+  vitest: {
+    typecheck: true,
+  },
+};
+
 export { core } from "./core.ts";
 
 export const vanilla = defineConfig({
