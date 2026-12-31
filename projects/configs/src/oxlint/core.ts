@@ -152,6 +152,8 @@ export const core = defineConfig({
     "import/no-named-export": "off",
     "import/prefer-default-export": "off",
     "arrow-body-style": "off",
+    // `export {}` is required to use `declare global`, but this rule reports it and removes it by `--fix`.
+    "unicorn/require-module-specifiers": "off",
   },
   overrides: [
     {
