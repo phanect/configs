@@ -59,10 +59,4 @@ export const astro: Linter.Config[] = defineConfig([
       "astro/prefer-split-class-list": "warn",
     },
   },
-  {
-    files: ["**/env.d.ts"],
-    rules: {
-      "@typescript-eslint/triple-slash-reference": "off",
-    },
-  },
 ]);

@@ -1,6 +1,5 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import { jsonConfigs } from "./json.ts";
-import type { CodeExtensions } from "../utils.ts";
 import type { Linter } from "eslint";
 
 export const core: Linter.Config[] = defineConfig([
@@ -25,6 +24,3 @@ export const core: Linter.Config[] = defineConfig([
 ]);
 
 export { cssConfigs as css } from "./css.ts";
-
-// Used in other @phanect/lint-* packages
-export type { CodeExtensions };

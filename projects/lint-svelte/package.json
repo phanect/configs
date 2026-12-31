@@ -37,7 +37,6 @@
     "typescript": "^6.0.2"
   },
   "peerDependencies": {
-    "@phanect/configs": "workspace:*",
     "eslint": "^10.0.2",
     "svelte": "*"
   },
