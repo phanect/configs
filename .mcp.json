@@ -1,9 +1,9 @@
 {
   "mcpServers": {
-    "MDN": {
+    "mdn": {
       "url": "https://mcp.mdn.mozilla.net"
     },
-    "ESLint": {
+    "eslint": {
       "command": "pnpm",
       "args": ["exec", "eslint", "--mcp"],
       "env": {
