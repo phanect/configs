@@ -1,0 +1,25 @@
+---
+// Sample code which violates the rules. Oxlint & ESLint are expected to report errors in this file.
+type Props = {
+  title: string;
+};
+
+const { title } = Astro.props;
+
+// These violations are not reported because Oxlint does not support them in `.astro` files.
+const unused: number = 1;
+const asyncFunction = async (): Promise<number> => 1;
+asyncFunction();
+
+// oxlint-disable-next-line no-var -- unused directive
+const directive = "sample";
+
+var variable = 1;
+---
+
+<p set:html={title} />
+<img src="/sample.png" />
+<p>
+  {directive}
+  {variable}
+</p>

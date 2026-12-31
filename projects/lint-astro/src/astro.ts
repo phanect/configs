@@ -1,4 +1,5 @@
-import astroPlugin from "eslint-plugin-astro";
+import * as tsParser from "@typescript-eslint/parser";
+import { configs as astroConfigs } from "eslint-plugin-astro";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import type { Linter } from "eslint";
@@ -7,10 +8,11 @@ export const astro: Linter.Config[] = defineConfig([
   globalIgnores(["**/.astro/**"]),
   {
     files: ["**/*.astro"],
-    extends: [astroPlugin.configs.recommended, astroPlugin.configs["jsx-a11y-recommended"]],
+    extends: [astroConfigs.recommended, astroConfigs["jsx-a11y-recommended"]],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
+        parser: tsParser,
         // `projectService: true` does not work properly with Astro ruleset.
         // Using `project: true` instead.
         projectService: false,
@@ -57,12 +59,6 @@ export const astro: Linter.Config[] = defineConfig([
       //
       "astro/prefer-class-list-directive": "warn",
       "astro/prefer-split-class-list": "warn",
-    },
-  },
-  {
-    files: ["**/env.d.ts"],
-    rules: {
-      "@typescript-eslint/triple-slash-reference": "off",
     },
   },
 ]);

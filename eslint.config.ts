@@ -1,4 +1,4 @@
-import { core, nodejs } from "@phanect/lint";
+import { core } from "@phanect/configs/eslint";
 import { defineConfig, globalIgnores } from "eslint/config";
 
 const configs = defineConfig([
@@ -10,7 +10,8 @@ const configs = defineConfig([
   ]),
 
   {
-    extends: [core, nodejs],
+    extends: [core],
+
     languageOptions: {
       parserOptions: {
         tsconfigRootDir: import.meta.dirname,

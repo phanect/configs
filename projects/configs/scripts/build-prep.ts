@@ -22,7 +22,7 @@ const tsconfigs = (
 
 const tsconfigTsContent = tsconfigs
   .map((tsconfig) => {
-    const [, tsconfigType] = /^tsconfig\.([A-Za-z0-9]+)\.json$/.exec(tsconfig.filename) ?? [];
+    const [, tsconfigType] = /^tsconfig\.([A-Za-z0-9]+)\.json$/u.exec(tsconfig.filename) ?? [];
     const tsconfigContent = readFileSync(tsconfig.path).toString();
 
     return tsconfigType === "default"

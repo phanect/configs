@@ -1,1 +1,1 @@
-../lint/README.md
+../configs/README.md

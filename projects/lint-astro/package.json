@@ -26,6 +26,7 @@
     "lint": "tsc --noEmit"
   },
   "dependencies": {
+    "@typescript-eslint/parser": "^8.61.0",
     "eslint-plugin-astro": "^3.0.0",
     "eslint-plugin-jsx-a11y": "^6.10.0",
     "globals": "^17.0.0"

@@ -1,15 +1,3 @@
-import type { Linter } from "eslint";
-
-export const toTSRules = (jsRules: Linter.RulesRecord): Linter.RulesRecord => {
-  const tsRules: Linter.RulesRecord = {};
-
-  for (const [ruleid, options] of Object.entries(jsRules)) {
-    tsRules[`@typescript-eslint/${ruleid}`] = options;
-  }
-
-  return tsRules;
-};
-
 /** File extensions considered as a code, not dataset or config i.e. all extensions except for JSONs */
 export type CodeExtensions = [
   "**/*.js",
