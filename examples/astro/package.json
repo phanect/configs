@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "lint": "astro check && oxlint && eslint"
+    "lint": "astro build && astro check && oxlint && eslint"
   },
   "dependencies": {
     "astro": "^7.2.7"
