@@ -2,6 +2,7 @@
   "name": "eslint-fixture-nextjs",
   "version": "2026.12.19",
   "private": true,
+  "type": "module",
   "scripts": {
     "lint": "eslint"
   },
