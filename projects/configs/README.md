@@ -75,6 +75,20 @@ export default defineConfig({
 });
 ```
 
+Override `options` in the projects with `.astro` or `.svelte` files. On monorepos, set it in the root config because Oxlint does not allow `options` in nested configs.
+
+```typescript
+export default defineConfig({
+  extends: [core, nodejs],
+  ignorePatterns,
+  settings,
+  options: {
+    // Oxlint cannot read the types of `.astro` and `.svelte` files. Use `astro check` or `svelte-check` instead.
+    typeCheck: false,
+  },
+});
+```
+
 Supported configs:
 
 - `core`
