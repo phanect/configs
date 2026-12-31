@@ -1,5 +1,22 @@
 import { defineConfig } from "oxlint";
 
+// `ignorePatterns` and `settings` cannot be inherited by `extends`
+
+export const ignorePatterns = [
+  "dist/",
+  "tmp/",
+  "package-lock.json",
+  "npm-shrinkwrap.json",
+  // Astro
+  "**/.astro/**",
+  // Next.js
+  "**/.next/**",
+  "**/out/**",
+  "**/next-env.d.ts",
+  // SvelteKit
+  "**/.svelte-kit/**",
+];
+
 export { core } from "./core.ts";
 
 export const vanilla = defineConfig({

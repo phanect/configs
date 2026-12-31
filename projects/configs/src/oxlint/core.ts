@@ -10,15 +10,6 @@ import type { JsExtensions, TsExtensions } from "../utils.ts";
 export const core = defineConfig({
   extends: [devConfigs, vitestConfigs],
 
-  ignorePatterns: [
-    "package-lock.json",
-    "npm-shrinkwrap.json",
-    ".svelte-kit/",
-    "build/",
-    "dist/",
-    "tmp/",
-  ],
-
   categories: {
     correctness: "error",
   },

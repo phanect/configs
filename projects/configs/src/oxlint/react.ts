@@ -50,7 +50,6 @@ export const react = defineConfig({
 });
 
 export const nextjs = defineConfig({
-  ignorePatterns: ["**/.next/**", "**/out/**", "**/build/**", "**/next-env.d.ts"],
   extends: [react],
   plugins: ["nextjs"],
 });
