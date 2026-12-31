@@ -1,5 +1,3 @@
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import type { Linter } from "eslint";
 
 export const toTSRules = (jsRules: Linter.RulesRecord): Linter.RulesRecord => {
@@ -11,13 +9,6 @@ export const toTSRules = (jsRules: Linter.RulesRecord): Linter.RulesRecord => {
 
   return tsRules;
 };
-
-// If you want to get project root on e.g. src/configs/components/languages.ts,
-// you may want to run join(dirname(fileURLToPath(import.meta.url)), "../../..").
-// However, since built file is dist/eslint.mjs, you cannot get project by "../../..".
-// I wanted unbuild to handle this so that dist/eslint.mjs refers "..", but it didn't.
-// Reporting at https://github.com/unjs/unbuild/issues/354
-export const projectRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 /** File extensions considered as a code, not dataset or config i.e. all extensions except for JSONs */
 export type CodeExtensions = [
