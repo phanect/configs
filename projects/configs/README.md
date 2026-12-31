@@ -1,12 +1,14 @@
-# `@phanect/configs`
+# `@phanect/configs` & `@phanect/lint-*`
 
 Collection of personal configuration files for [@phanect](https://github.com/phanect)
 
 ## Install packages
 
 ```sh
-npm install -D @phanect/configs typescript @types/node
+npm install -D @phanect/configs typescript @types/node oxlint oxfmt eslint @phanect/lint-astro @phanect/lint-svelte
 ```
+
+`@phanect/lint-*` packages are the ESLint configs for the specific frameworks. Install them if you use them.
 
 ## tsconfig
 
@@ -42,19 +44,122 @@ tsconfig.json
 - `@phanect/configs/ts/nodejs`: For Node.js projects
 - `@phanect/configs/ts/addons/npm`: Supplemental tsconfig for npm package (Generates .d.ts files)
 
-## oxfmt
+## Oxlint
 
 ### Usage
 
-```shell
-pnpm add -D oxfmt
+Create oxlint.config.ts like following on the project root.
+
+```typescript
+import {
+  core,
+  nodejs,
+  // react,
+  // nextjs,
+  // vanilla,
+  ignorePatterns,
+  settings,
+} from "@phanect/configs/oxlint";
+import { defineConfig } from "oxlint";
+
+export default defineConfig({
+  extends: [
+    core,
+    nodejs,
+    // react,
+    // nextjs,
+    // vanilla,
+  ],
+  ignorePatterns,
+  settings,
+});
 ```
+
+Supported configs:
+
+- `core`
+- `nodejs`
+- `react`
+- `nextjs`
+- `vanilla`
+
+## ESLint
+
+Some plugins are not supported by Oxlint yet, so we still use ESLint for them.
+
+### Usage
+
+Create an eslint.config.ts like following on the project root.
+
+```typescript
+import { core } from "@phanect/configs/eslint";
+import { astro } from "@phanect/lint-astro";
+import { defineConfig, globalIgnores } from "eslint/config";
+
+const configs = defineConfig([
+  globalIgnores(["path/to/ignore/**"]),
+
+  // If the project includes TypeScript files...
+  {
+    // Do not add `files: [ "*" ],` here.
+
+    extends: [core, astro],
+
+    languageOptions: {
+      parserOptions: {
+        // `projectService` does not work with Astro
+        projectService: false,
+        project: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+]);
+
+export default configs;
+```
+
+Supported configs:
+
+- `@phanect/configs/eslint`
+  - `core`
+- `@phanect/lint-svelte`
+  - `svelte`
+- `@phanect/lint-astro`
+  - `astro`
+
+## Oxfmt
+
+### Usage
 
 oxfmt.config.ts
 
 ```ts
 import oxfmtConfig from "@phanect/configs/oxfmt";
 export default oxfmtConfig;
+```
+
+## Test with realworld projects
+
+### 1. Generate npm package
+
+```shell
+$ cd /path/to/configs
+$ pnpm pack
+```
+
+### 2. Install new package on a realworld project
+
+```shell
+$ cd /path/to/target/project
+$ pnpm add -D ../configs/phanect-configs-2026.12.31.tgz
+```
+
+### 3. Test
+
+```shell
+# $ cd /path/to/target/project
+$ pnpm lint
 ```
 
 ## License

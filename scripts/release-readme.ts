@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { getProjectDirNames } from "./libs/utils.ts";
 
 const monorepoRootPath = join(import.meta.dirname, "../projects");
-const srcReadMePath = join(monorepoRootPath, "lint/README.md");
+const srcReadMePath = join(monorepoRootPath, "configs/README.md");
 
 const generatedReadMePaths = (await getProjectDirNames())
   .filter((moduleDirName) => moduleDirName.startsWith("lint-"))
