@@ -24,10 +24,12 @@ const pkgJsons = await Promise.all(
 const today = new Date();
 const newVersion = `${today.getFullYear()}.${today.getMonth() + 1}.${today.getDate()}`;
 
-for (const pkgJson of pkgJsons) {
-  if (pkgJson.content.version) {
-    pkgJson.content.version = newVersion;
-  }
+await Promise.all(
+  pkgJsons.map(async (pkgJson) => {
+    if (typeof pkgJson.content.version === "string") {
+      pkgJson.content.version = newVersion;
+    }
 
-  await writeFile(pkgJson.path, `${JSON.stringify(pkgJson.content, null, 2)}\n`);
-}
+    await writeFile(pkgJson.path, `${JSON.stringify(pkgJson.content, null, 2)}\n`);
+  }),
+);
