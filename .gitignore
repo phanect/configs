@@ -1,17 +1,13 @@
 #
-# Project-specific
+# Project-Specific
 #
 
 # READMEs copied from projects/lint/README.md to include in the npm package
 /projects/*/README.md
 
 #
-# System
+# Generic
 #
-
-# Logs
-logs/
-*.log
 
 # PIDs
 *.pid
@@ -24,16 +20,35 @@ pids
 Thumbs.db
 .DS_Store
 
-#
-# Generic
-#
+# Build directory
 dist/
+
+# tmp files
+temp/
 tmp/
+
+# Logs
+logs/
+*.log
+
+# Archives
+*.zip
+*.tar.gz
+*.tar.xz
+*.tar
+*.tgz
 
 # dotenv
 .env
 .env.*
 !.env.example
+
+# SQLite DB
+*.db
+*.db-journal
+
+# mise
+mise.local.toml
 
 # Editors
 .idea/
@@ -42,23 +57,22 @@ tmp/
 # JavaScript
 #
 
-# Package managers
+# NPM / package managers
 node_modules/
 .npm/
 .yarn-integrity
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-
-# Output of `npm pack`
-*.tgz
+pnpm-debug.log*
 
 # Lockfiles are not required for npm packages
-npm-shrinkwrap.json
+pnpm-lock.yaml
 package-lock.json
 yarn.lock
-pnpm-lock.yaml
 bun.lockb
+npm-shrinkwrap.json
 
 # Node.js
 .node_repl_history
@@ -68,17 +82,31 @@ bun.lockb
 
 # Frameworks
 .next/
-out/
 next-env.d.ts
 .nuxt/
-.output/
+out/
 .svelte-kit/
 .astro/
 
 # Platforms
 .wrangler/
+.dev.vars
+worker-configuration.d.ts
+
 .vercel/
 .netlify/
 
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
 # ESLint
 .eslintcache
+
+#
+# AI
+#
+.claude/**/*.local.json
+
+# symlink to .agents/skills/
+.claude/skills/
