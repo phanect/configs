@@ -28,6 +28,7 @@ export const core = defineConfig({
   options: {
     typeAware: true,
     typeCheck: true,
+    reportUnusedDisableDirectives: "error",
   },
 
   plugins: ["import", "jsdoc", "promise"],
