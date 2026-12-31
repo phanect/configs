@@ -231,5 +231,12 @@ export const core = defineConfig({
         "typescript/no-this-alias": "off",
       },
     },
+    {
+      // You have to use `interface` in app.d.ts of SvelteKit.
+      files: ["**/app.d.ts"],
+      rules: {
+        "typescript/consistent-type-definitions": "off",
+      },
+    },
   ],
 });
