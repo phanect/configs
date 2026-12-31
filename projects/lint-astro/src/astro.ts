@@ -1,3 +1,4 @@
+import * as tsParser from "@typescript-eslint/parser";
 import { configs as astroConfigs } from "eslint-plugin-astro";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
@@ -11,6 +12,7 @@ export const astro: Linter.Config[] = defineConfig([
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
+        parser: tsParser,
         // `projectService: true` does not work properly with Astro ruleset.
         // Using `project: true` instead.
         projectService: false,
