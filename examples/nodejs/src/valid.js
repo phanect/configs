@@ -19,7 +19,7 @@ console.log("Very very very very very very very long argument which requires lin
 /* oxlint-disable promise/prefer-await-to-callbacks --
  *   aliasing `this` is allowed (consistent-this is disabled)
  */
-/** @type {(callback: Function) => void} */
+/** @type {(callback: () => void) => void} */
 function funcRequiresCallback(callback) {
   callback();
 }
