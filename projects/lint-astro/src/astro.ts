@@ -1,4 +1,4 @@
-import astroPlugin from "eslint-plugin-astro";
+import { configs as astroConfigs } from "eslint-plugin-astro";
 import { defineConfig, globalIgnores } from "eslint/config";
 import globals from "globals";
 import type { Linter } from "eslint";
@@ -7,7 +7,7 @@ export const astro: Linter.Config[] = defineConfig([
   globalIgnores(["**/.astro/**"]),
   {
     files: ["**/*.astro"],
-    extends: [astroPlugin.configs.recommended, astroPlugin.configs["jsx-a11y-recommended"]],
+    extends: [astroConfigs.recommended, astroConfigs["jsx-a11y-recommended"]],
     languageOptions: {
       globals: globals.browser,
       parserOptions: {
