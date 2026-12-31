@@ -1,6 +1,6 @@
 // No "use strict"
 
-const foo = "bar";
+const foo: string = "bar";
 const hoge = "fuga";
 
 console.log(foo, hoge);

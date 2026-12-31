@@ -1,3 +1,4 @@
+/** @type {string} */
 const foo = "bar";
 const hoge = "fuga";
 
