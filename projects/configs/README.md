@@ -89,6 +89,8 @@ export default defineConfig({
 });
 ```
 
+In `.astro` and `.svelte` files, use `oxlint-disable` comments to disable the rules of Oxlint. ESLint reports `eslint-disable` comments for them as errors.
+
 Supported configs:
 
 - `core`

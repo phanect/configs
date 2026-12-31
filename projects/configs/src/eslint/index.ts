@@ -10,6 +10,12 @@ export const core: Linter.Config[] = defineConfig([
     "build/",
     "dist/",
     "tmp/",
+
+    // ESLint lints them by default, but they are linted by Oxlint. Without ignoring them,
+    // ESLint reports `eslint-disable` comments for Oxlint rules as errors.
+    "**/*.js",
+    "**/*.mjs",
+    "**/*.cjs",
   ]),
   {
     files: ["**/*"],
